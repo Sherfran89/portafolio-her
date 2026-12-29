@@ -458,6 +458,26 @@ export const projects = [
     title: { es: "Atelier Isabella", en: "Atelier Isabella" },
     desc: { es: "Portafolio/vitrina digital de concepto con estética minimalista y diseño responsivo.", en: "Concept digital showcase/portfolio with minimalist aesthetics and responsive layout." }
   },
+  {
+    category: "dev",
+    kind: { es: "Diseño UI/UX (Figma)", en: "UI/UX Design (Figma)" },
+    github: null,
+    image: "/assets/mockup_ecommerce_headless.png",
+    link: "https://www.figma.com/design/MHrZvhIfkQR3pgPE1hDF6G/Sellecta---Proyecto-1--E-Commerce-Industrial?m=auto&t=XZ28bEBnaIzfMnJi-6",
+    stack: ["Figma", "UI/UX", "E-Commerce"],
+    title: { es: "Sellecta - E-Commerce Industrial", en: "Sellecta - Industrial E-Commerce" },
+    desc: { es: "Diseño UI/UX y prototipo en Figma para tienda e-commerce industrial.", en: "UI/UX design and Figma prototype for an industrial e-commerce store." }
+  },
+  {
+    category: "dev",
+    kind: { es: "Diseño UI/UX (Figma)", en: "UI/UX Design (Figma)" },
+    github: null,
+    image: "/assets/mockup_dashboard_financiero.png",
+    link: "https://www.figma.com/site/BvEhvfQvg7pqDXfmKyyhdL/Gestionar-2026--Copy-?t=XZ28bEBnaIzfMnJi-6",
+    stack: ["Figma", "Figma Sites", "UI/UX"],
+    title: { es: "Gestionar 2026", en: "Gestionar 2026" },
+    desc: { es: "Diseño y prototipo web interactivo realizado en Figma Sites.", en: "Interactive web design and prototype built in Figma Sites." }
+  },
   // Social Media Manager Projects
   {
     category: "social",

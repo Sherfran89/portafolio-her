@@ -4,9 +4,8 @@ import { translations } from './data';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ErrorBoundary from './components/ErrorBoundary';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Download } from 'lucide-react';
-import Preloader from './components/Preloader';
+import { MotionConfig } from 'framer-motion';
+import { Download, ChevronDown, ChevronUp } from 'lucide-react';
 import styles from './App.module.css';
 
 // Lazy loaded components
@@ -23,21 +22,12 @@ function AppContent() {
   const [lang, setLang] = useState(() => {
     return localStorage.getItem('portfolio-lang') || 'es';
   });
+  const [showMoreInfo, setShowMoreInfo] = useState(false);
   const t = translations[lang];
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     localStorage.setItem('portfolio-lang', lang);
   }, [lang]);
-
-  // Lenis ha sido eliminado a favor de scroll nativo (scroll-behavior: smooth) para asegurar 100% accesibilidad y cero trabas en trackpads.
 
   const toggleLang = () => {
     setLang(prev => prev === 'es' ? 'en' : 'es');
@@ -45,30 +35,43 @@ function AppContent() {
 
   return (
     <>
-      <AnimatePresence>
-        {isLoading && <Preloader />}
-      </AnimatePresence>
-
-      <div style={{ opacity: isLoading ? 0 : 1, transition: 'opacity 0.5s ease-in' }}>
+      <div>
         <Navbar t={t} lang={lang} toggleLang={toggleLang} />
-        <Hero t={t} />
+        <Hero t={t} lang={lang} />
         
-        <ErrorBoundary>
-          <Suspense fallback={<div className="section-loader"></div>}>
-            <SkillsHub t={t} lang={lang} />
-          </Suspense>
-        </ErrorBoundary>
-
         <main>
           <ErrorBoundary>
             <Suspense fallback={<div className="section-loader"></div>}>
-              <Services t={t} lang={lang} />
-              <Workflow t={t} lang={lang} />
               <Portfolio t={t} lang={lang} />
               <About t={t} lang={lang} />
-              <Testimonials t={t} />
-              <FAQ t={t} />
+              <SkillsHub t={t} lang={lang} />
               <Contact t={t} lang={lang} />
+
+              <section className={`section ${styles.moreSection}`}>
+                <div className="container" style={{ textAlign: 'center' }}>
+                  <button
+                    type="button"
+                    className={styles.moreToggle}
+                    onClick={() => setShowMoreInfo(prev => !prev)}
+                    aria-expanded={showMoreInfo}
+                  >
+                    <span>
+                      {lang === 'es'
+                        ? 'Servicios freelance, proceso, testimonios y FAQ'
+                        : 'Freelance services, process, testimonials & FAQ'}
+                    </span>
+                    {showMoreInfo ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                  </button>
+                </div>
+                {showMoreInfo && (
+                  <>
+                    <Services t={t} lang={lang} />
+                    <Workflow t={t} lang={lang} />
+                    <Testimonials t={t} lang={lang} />
+                    <FAQ t={t} />
+                  </>
+                )}
+              </section>
             </Suspense>
           </ErrorBoundary>
         </main>
@@ -93,8 +96,12 @@ function AppContent() {
         </a>
 
         <a 
-          href="/assets/CV_Hernan_Francini.pdf" 
-          download="CV_Hernan_Francini.pdf"
+          href={lang === 'es'
+            ? '/assets/Hernan%20Francini%20-%20CV%20Programador%20Frontend.pdf'
+            : '/assets/Hernan%20Francini%20-%20Resume%20Frontend%20Developer%20(EN).pdf'}
+          download={lang === 'es'
+            ? 'Hernan Francini - CV Programador Frontend.pdf'
+            : 'Hernan Francini - Resume Frontend Developer (EN).pdf'}
           className={styles.cvFloat} 
           title={lang === 'es' ? 'Descargar CV' : 'Download CV'}
         >
@@ -107,9 +114,11 @@ function AppContent() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AppContent />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
 

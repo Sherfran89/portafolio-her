@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, ChevronDown, ChevronUp } from 'lucide-react';
 import { projects } from '../data';
 import GalleryModal from './GalleryModal';
 import LazyImage from './LazyImage';
@@ -8,155 +8,212 @@ import styles from './Portfolio.module.css';
 
 export default function Portfolio({ t, lang }) {
   const [filter, setFilter] = useState('all');
+  const [showOthers, setShowOthers] = useState(false);
   const [gallery, setGallery] = useState(null);
+
+  const featuredProjects = projects.filter(p => p.featured);
+  const otherProjects = projects.filter(p => !p.featured);
 
   const categories = [
     { id: 'all', label: t.filter_all },
     { id: 'dev', label: t.filter_dev },
+    { id: 'practice', label: lang === 'es' ? 'Prácticas iniciales' : 'Early practice' },
     { id: 'social', label: t.filter_social },
     { id: 'media', label: t.filter_media }
   ];
 
-  const filteredProjects = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+  const filteredOtherProjects = filter === 'all'
+    ? otherProjects
+    : otherProjects.filter(p => p.category === filter);
 
   const handleCardClick = (proj) => {
     if (proj.link === 'gallery') {
-      setGallery({ 
-        images: proj.galleryImages || [], 
+      setGallery({
+        images: proj.galleryImages || [],
         videos: proj.youtubeIds || [],
-        title: proj.title[lang] 
+        title: proj.title[lang]
       });
     } else if (proj.link && proj.link !== '#') {
       window.open(proj.link, '_blank', 'noopener,noreferrer');
     }
   };
 
-  const getButtonLabel = (proj) => {
-    if (proj.link === 'gallery') return lang === 'es' ? 'Ver Galería' : 'View Gallery';
-    return t.port_view;
-  };
-
   const getCategoryTag = (cat) => {
     switch (cat) {
       case 'dev': return 'Web App';
-      case 'social': return 'Design & Social';
+      case 'practice': return lang === 'es' ? 'Práctica' : 'Practice';
+      case 'social': return lang === 'es' ? 'Diseño y Redes' : 'Design & Social';
       case 'media': return 'Multimedia';
-      default: return 'Project';
+      default: return 'Proyecto';
     }
   };
+
+  const renderProjectCard = (proj, idx) => (
+    <motion.div
+      key={proj.title[lang] + idx}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.28 }}
+      className={styles.portCard}
+      onClick={() => handleCardClick(proj)}
+    >
+      <div className={styles.portImg}>
+        <LazyImage
+          src={proj.image}
+          alt={proj.title[lang]}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+        {proj.kind && (
+          <span
+            style={{
+              position: 'absolute',
+              top: '12px',
+              left: '12px',
+              fontSize: '0.7rem',
+              fontWeight: 600,
+              padding: '4px 10px',
+              borderRadius: '999px',
+              background: 'rgba(10, 10, 15, 0.85)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+              color: '#fff',
+              backdropFilter: 'blur(6px)'
+            }}
+          >
+            {proj.kind[lang]}
+          </span>
+        )}
+      </div>
+      <div className={styles.portInfo}>
+        <div>
+          <h3>{proj.title[lang]}</h3>
+          <p>{proj.desc[lang]}</p>
+          {proj.impact && (
+            <p className={styles.impactLine}>
+              <strong>{t.port_impact_label}</strong> {proj.impact[lang]}
+            </p>
+          )}
+        </div>
+        <div className={styles.cardFooter}>
+          <div className={styles.tags}>
+            {proj.stack && proj.stack.length > 0 ? (
+              proj.stack.map((tech) => (
+                <span key={tech} className={styles.tag}>{tech}</span>
+              ))
+            ) : (
+              <span className={styles.tag}>{getCategoryTag(proj.category)}</span>
+            )}
+          </div>
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+            {proj.link === 'gallery' ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ padding: '7px 14px', fontSize: '0.82rem' }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleCardClick(proj);
+                }}
+              >
+                {lang === 'es' ? 'Ver Galería' : 'View Gallery'}
+              </button>
+            ) : (
+              proj.link && proj.link !== '#' && (
+                <a
+                  href={proj.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <ExternalLink size={14} /> {lang === 'es' ? 'Ver Demo' : 'Live Demo'}
+                </a>
+              )
+            )}
+            {proj.github && proj.github !== '#' && (
+              <a
+                href={proj.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+                style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Github size={14} /> {lang === 'es' ? 'Ver Código' : 'Source Code'}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
 
   return (
     <>
       <section id="portfolio" className="section">
         <div className="container">
-          <motion.div 
+          <motion.div
             className="section-header"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.28 }}
           >
             <p className="subtitle">{t.port_subtitle}</p>
             <h2>{t.port_title}</h2>
           </motion.div>
 
-          <div className={styles.portfolioFilters}>
-            {categories.map(cat => (
-              <button
-                key={cat.id}
-                onClick={() => setFilter(cat.id)}
-                className={`${styles.filterBtn} ${filter === cat.id ? styles.active : ''}`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div className={styles.featuredGrid}>
+            {featuredProjects.map((proj, idx) => renderProjectCard(proj, idx))}
           </div>
 
-          <div className={styles.portfolioGrid}>
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((proj, idx) => (
+          <div className={styles.otherProjectsWrapper}>
+            <button
+              type="button"
+              className={styles.collapseToggle}
+              onClick={() => setShowOthers(prev => !prev)}
+              aria-expanded={showOthers}
+            >
+              <span>
+                {t.port_other_projects} ({otherProjects.length})
+              </span>
+              {showOthers ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </button>
+
+            <AnimatePresence initial={false}>
+              {showOthers && (
                 <motion.div
-                  key={proj.title[lang] + idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
-                  className={styles.portCard}
-                  onClick={() => handleCardClick(proj)}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.28, ease: 'easeInOut' }}
+                  className={styles.collapsibleContent}
                 >
-                  <div className={styles.portImg}>
-                    <LazyImage 
-                      src={proj.image} 
-                      alt={proj.title[lang]} 
-                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                    />
-                    <div className={styles.portOverlay} onClick={(e) => e.stopPropagation()}>
-                      {proj.link === 'gallery' ? (
-                        <div className={styles.overlayInner}>
-                          <span className={styles.mediaCount}>
-                            {proj.galleryImages ? `${proj.galleryImages.length} ${lang === 'es' ? 'Fotos' : 'Photos'}` : ''}
-                            {proj.youtubeIds ? `${proj.youtubeIds.length} ${lang === 'es' ? 'Videos' : 'Videos'}` : ''}
-                          </span>
-                          <button 
-                            className="btn btn-primary"
-                            onClick={() => handleCardClick(proj)}
-                          >
-                            {getButtonLabel(proj)}
-                          </button>
-                        </div>
-                      ) : proj.link && proj.link !== '#' ? (
-                        <div style={{ display: 'flex', gap: '10px' }}>
-                          <a 
-                            href={proj.link} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="btn btn-primary"
-                            style={{ padding: '8px 16px', fontSize: '0.9rem' }}
-                          >
-                            <ExternalLink size={16} /> {t.port_view}
-                          </a>
-                          {proj.category === 'dev' && (
-                            <a 
-                              href={proj.github || '#'} 
-                              target={proj.github && proj.github !== '#' ? "_blank" : "_self"}
-                              rel="noopener noreferrer"
-                              title="Ver código en GitHub"
-                              className="btn btn-primary"
-                              style={{ padding: '8px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)' }}
-                              onClick={(e) => {
-                                if (!proj.github || proj.github === '#') {
-                                  e.preventDefault();
-                                  alert(lang === 'es' ? 'Repositorio de GitHub próximamente.' : 'GitHub repository coming soon.');
-                                }
-                              }}
-                            >
-                              <Github size={18} />
-                            </a>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="btn btn-primary btn-disabled">
-                          {lang === 'es' ? 'Próximamente' : 'Coming Soon'}
-                        </span>
-                      )}
-                    </div>
+                  <div className={styles.portfolioFilters}>
+                    {categories.map(cat => (
+                      <button
+                        key={cat.id}
+                        onClick={() => setFilter(cat.id)}
+                        className={`${styles.filterBtn} ${filter === cat.id ? styles.active : ''}`}
+                      >
+                        {cat.label}
+                      </button>
+                    ))}
                   </div>
-                  <div className={styles.portInfo}>
-                    <div>
-                      <h3>{proj.title[lang]}</h3>
-                      <p>{proj.desc[lang]}</p>
-                    </div>
-                    <div className={styles.tags}>
-                      <span className={styles.tag}>{getCategoryTag(proj.category)}</span>
-                    </div>
+
+                  <div className={styles.portfolioGrid}>
+                    <AnimatePresence mode="popLayout">
+                      {filteredOtherProjects.map((proj, idx) => renderProjectCard(proj, idx))}
+                    </AnimatePresence>
                   </div>
                 </motion.div>
-              ))}
+              )}
             </AnimatePresence>
           </div>
         </div>
       </section>
 
-      {/* Gallery Modal */}
       {gallery && (
         <GalleryModal
           images={gallery.images}

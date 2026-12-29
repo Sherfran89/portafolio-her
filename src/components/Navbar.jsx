@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Github, Linkedin, Download } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 
 import styles from './Navbar.module.css';
@@ -84,9 +84,9 @@ export default function Navbar({ t, lang, toggleLang }) {
 
   const navLinks = [
     { href: '#inicio', label: t.nav_home },
-    { href: '#servicios', label: t.nav_services },
     { href: '#portfolio', label: t.nav_portfolio },
     { href: '#sobre-mi', label: t.nav_about },
+    { href: '#habilidades', label: 'Stack' },
     { href: '#contacto', label: t.nav_contact },
   ];
 
@@ -119,6 +119,39 @@ export default function Navbar({ t, lang, toggleLang }) {
           </div>
 
           <div className={styles.navActions}>
+            <a
+              href="https://github.com/Sherfran89"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center' }}
+            >
+              <Github size={18} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/hernan-francini-a75032231/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              style={{ color: 'var(--text-main)', display: 'flex', alignItems: 'center' }}
+            >
+              <Linkedin size={18} />
+            </a>
+            <a
+              href={lang === 'es'
+                ? '/assets/Hernan%20Francini%20-%20CV%20Programador%20Frontend.pdf'
+                : '/assets/Hernan%20Francini%20-%20Resume%20Frontend%20Developer%20(EN).pdf'}
+              download={lang === 'es'
+                ? 'Hernan Francini - CV Programador Frontend.pdf'
+                : 'Hernan Francini - Resume Frontend Developer (EN).pdf'}
+              className="btn btn-primary"
+              style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+              <Download size={14} />
+              <span>{lang === 'es' ? 'CV' : 'CV'}</span>
+            </a>
             <button 
               className={styles.themeToggle} 
               onClick={toggleTheme}

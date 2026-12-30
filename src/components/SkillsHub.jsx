@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, Server, Wrench, Layers } from 'lucide-react';
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiSupabase,
-  SiGit,
-  SiVercel,
-  SiFigma
-} from 'react-icons/si';
+import { Code2, Sparkles, Palette, Megaphone, Film, Globe } from 'lucide-react';
 import styles from './SkillsHub.module.css';
 
 export default function SkillsHub({ t, lang }) {
@@ -19,138 +8,126 @@ export default function SkillsHub({ t, lang }) {
 
   const categories = [
     {
-      id: 'core',
-      title: lang === 'es' ? 'Core' : 'Core',
+      id: 'dev',
+      title: lang === 'es' ? 'Desarrollo Web & Programación' : 'Web Development & Programming',
       desc: lang === 'es'
-        ? 'Tecnologías principales para construir interfaces rápidas y escalables.'
-        : 'Primary technologies for building fast and scalable interfaces.',
-      icon: <Code2 size={24} />,
+        ? 'Aplicaciones web modernas, rápidas y escalables con arquitectura limpia.'
+        : 'Modern, fast, and scalable web applications with clean architecture.',
+      icon: <Code2 size={22} />,
       accent: '#61DAFB',
       glow: 'rgba(97, 218, 251, 0.15)',
-      skills: [
-        {
-          id: 'react',
-          icon: <SiReact size={24} color="#61DAFB" />,
-          title: 'React',
-          tag: 'Core',
-          desc: lang === 'es'
-            ? 'Lo usé en este portafolio, Nexus AI Content Gen, Productivity Board y Dashboard Financiero.'
-            : 'Used in this portfolio, Nexus AI Content Gen, Productivity Board, and Financial Dashboard.'
-        },
-        {
-          id: 'next',
-          icon: <SiNextdotjs size={24} color="#FFFFFF" />,
-          title: 'Next.js',
-          tag: 'Core',
-          desc: lang === 'es'
-            ? 'Lo usé en E-Commerce Headless Pro (App Router) con arquitectura de alto rendimiento.'
-            : 'Used in E-Commerce Headless Pro (App Router) with high-performance architecture.'
-        },
-        {
-          id: 'ts',
-          icon: <SiTypescript size={24} color="#3178C6" />,
-          title: 'TypeScript',
-          tag: 'Core',
-          desc: lang === 'es'
-            ? 'Lo usé en Productivity Board para tipar tareas, columnas y estado global de forma segura.'
-            : 'Used in Productivity Board to safely type tasks, columns, and global state.'
-        },
-        {
-          id: 'tailwind',
-          icon: <SiTailwindcss size={24} color="#06B6D4" />,
-          title: 'Tailwind CSS',
-          tag: 'Core',
-          desc: lang === 'es'
-            ? 'Lo usé en E-Commerce Headless Pro para maquetación responsiva y estilos consistentes.'
-            : 'Used in E-Commerce Headless Pro for responsive layouts and consistent styling.'
-        }
-      ]
+      items: [
+        'React',
+        'Next.js',
+        'TypeScript',
+        'JavaScript',
+        'HTML5',
+        'CSS3',
+        'Tailwind CSS',
+        'Node.js',
+        'Supabase',
+        'Zustand',
+        'Git / GitHub',
+        'Vercel',
+      ],
     },
     {
-      id: 'backend',
-      title: lang === 'es' ? 'Backend/Datos' : 'Backend/Data',
+      id: 'ai',
+      title: lang === 'es' ? 'Inteligencia Artificial & Flujos Agénticos' : 'AI & Agentic Workflows',
       desc: lang === 'es'
-        ? 'Servicios, persistencia y gestión de estado para aplicaciones web.'
-        : 'Services, persistence, and state management for web applications.',
-      icon: <Server size={24} />,
+        ? 'Modelos generativos, agentes de código e integración de APIs para acelerar entregas.'
+        : 'Generative models, coding agents, and API integrations to accelerate delivery.',
+      icon: <Sparkles size={22} />,
+      accent: '#A855F7',
+      glow: 'rgba(168, 85, 247, 0.15)',
+      items: [
+        lang === 'es' ? 'Modelos: Gemini, ChatGPT, DeepSeek, Claude y otras IAs' : 'Models: Gemini, ChatGPT, DeepSeek, Claude & others',
+        lang === 'es' ? 'Agentes de código: Google Antigravity, DeepSeek Harness, Claude Code' : 'Coding agents: Google Antigravity, DeepSeek Harness, Claude Code',
+        lang === 'es' ? 'Integración de APIs: Gemini API, OpenAI API' : 'API Integration: Gemini API, OpenAI API',
+        'Prompt Engineering',
+        lang === 'es' ? 'Automatización' : 'Automation',
+      ],
+    },
+    {
+      id: 'design',
+      title: lang === 'es' ? 'Diseño UI/UX & Prototipado' : 'UI/UX Design & Prototyping',
+      desc: lang === 'es'
+        ? 'Interfaces claras, responsivas y sistemas visuales orientados a la experiencia de usuario.'
+        : 'Clear, responsive interfaces and visual systems focused on user experience.',
+      icon: <Palette size={22} />,
+      accent: '#F24E1E',
+      glow: 'rgba(242, 78, 30, 0.15)',
+      items: [
+        'Figma',
+        'Google Stitch',
+        lang === 'es' ? 'Diseño responsive' : 'Responsive design',
+        'Design systems',
+        'Canva Pro',
+        'Photopea',
+      ],
+    },
+    {
+      id: 'social',
+      title: lang === 'es' ? 'Community Management & Social Media' : 'Community Management & Social Media',
+      desc: lang === 'es'
+        ? 'Estrategia digital, tráfico pago y comunicación enfocada en conversión.'
+        : 'Digital strategy, paid traffic, and conversion-focused communication.',
+      icon: <Megaphone size={22} />,
       accent: '#10B981',
       glow: 'rgba(16, 185, 129, 0.15)',
-      skills: [
-        {
-          id: 'node',
-          icon: <SiNodedotjs size={24} color="#339933" />,
-          title: 'Node.js',
-          tag: 'Backend',
-          desc: lang === 'es'
-            ? 'Lo usé para entorno de desarrollo, tooling con Vite y lógica de servicios web.'
-            : 'Used for development environment, Vite tooling, and web service logic.'
-        },
-        {
-          id: 'supabase',
-          icon: <SiSupabase size={24} color="#3ECF8E" />,
-          title: 'Supabase',
-          tag: 'Datos',
-          desc: lang === 'es'
-            ? 'Lo usé para modelado relacional, autenticación y persistencia en proyectos web.'
-            : 'Used for relational modeling, authentication, and persistence in web projects.'
-        },
-        {
-          id: 'zustand',
-          icon: <Layers size={24} color="#F59E0B" />,
-          title: 'Zustand',
-          tag: 'Estado',
-          desc: lang === 'es'
-            ? 'Lo usé en E-Commerce Headless Pro, Productivity Board y Dashboard Financiero.'
-            : 'Used in E-Commerce Headless Pro, Productivity Board, and Financial Dashboard.'
-        }
-      ]
+      items: [
+        lang === 'es' ? 'Estrategia de contenidos' : 'Content strategy',
+        lang === 'es' ? 'Calendario editorial' : 'Editorial calendar',
+        lang === 'es' ? 'Gestión de comunidades' : 'Community management',
+        lang === 'es' ? 'Meta Ads (tráfico digital)' : 'Meta Ads (digital traffic)',
+        lang === 'es' ? 'Copywriting persuasivo' : 'Persuasive copywriting',
+        lang === 'es' ? 'E-commerce y atención digital' : 'E-commerce & digital support',
+      ],
     },
     {
-      id: 'tools',
-      title: lang === 'es' ? 'Herramientas' : 'Tools',
+      id: 'media',
+      title: lang === 'es' ? 'Multimedia & Audio' : 'Multimedia & Audio',
       desc: lang === 'es'
-        ? 'Control de versiones, despliegue y prototipado de interfaces.'
-        : 'Version control, deployment, and interface prototyping.',
-      icon: <Wrench size={24} />,
+        ? 'Producción de video corto, guionado y locución para redes y marcas.'
+        : 'Short-form video production, scripting, and voice-over for brands.',
+      icon: <Film size={22} />,
       accent: '#F59E0B',
       glow: 'rgba(245, 158, 11, 0.15)',
-      skills: [
-        {
-          id: 'git',
-          icon: <SiGit size={24} color="#F05032" />,
-          title: 'Git',
-          tag: 'Control',
-          desc: lang === 'es'
-            ? 'Lo usé en todos mis proyectos publicados en GitHub para control de versiones y ramas.'
-            : 'Used across all my GitHub projects for version control and branching.'
-        },
-        {
-          id: 'vercel',
-          icon: <SiVercel size={24} color="#FFFFFF" />,
-          title: 'Vercel',
-          tag: 'Deploy',
-          desc: lang === 'es'
-            ? 'Lo usé para desplegar aplicaciones frontend con integración continua desde GitHub.'
-            : 'Used to deploy frontend applications with continuous integration from GitHub.'
-        },
-        {
-          id: 'figma',
-          icon: <SiFigma size={24} color="#F24E1E" />,
-          title: 'Figma',
-          tag: 'Prototipado',
-          desc: lang === 'es'
-            ? 'Lo usé para armar wireframes y estructuras visuales antes de pasar a código.'
-            : 'Used to build wireframes and visual layouts before moving to code.'
-        }
-      ]
-    }
+      items: [
+        lang === 'es' ? 'Edición de video (CapCut)' : 'Video editing (CapCut)',
+        'Reels / TikTok / Shorts',
+        lang === 'es' ? 'Guionado' : 'Scriptwriting',
+        lang === 'es' ? 'Locución' : 'Voice-over',
+        lang === 'es' ? 'Producción de audio' : 'Audio production',
+      ],
+    },
+    {
+      id: 'languages',
+      title: lang === 'es' ? 'Idiomas & Trabajo' : 'Languages & Work Style',
+      desc: lang === 'es'
+        ? 'Comunicación multicultural, autonomía remota y trato directo con clientes.'
+        : 'Cross-cultural communication, remote autonomy, and direct client collaboration.',
+      icon: <Globe size={22} />,
+      accent: '#3B82F6',
+      glow: 'rgba(59, 130, 246, 0.15)',
+      items: [
+        lang === 'es' ? 'Español (nativo)' : 'Spanish (native)',
+        lang === 'es' ? 'Inglés (intermedio - escrito avanzado)' : 'English (intermediate - advanced writing)',
+        lang === 'es' ? 'Italiano (intermedio - escrito avanzado)' : 'Italian (intermediate - advanced writing)',
+        lang === 'es' ? 'Autonomía remota' : 'Remote autonomy',
+        lang === 'es' ? 'Comunicación con clientes' : 'Client communication',
+      ],
+    },
   ];
 
   const filterTabs = [
     { id: 'all', label: lang === 'es' ? 'Todas' : 'All' },
-    { id: 'core', label: 'Core' },
-    { id: 'backend', label: lang === 'es' ? 'Backend/Datos' : 'Backend/Data' },
-    { id: 'tools', label: lang === 'es' ? 'Herramientas' : 'Tools' }
+    { id: 'dev', label: lang === 'es' ? 'Desarrollo' : 'Dev' },
+    { id: 'ai', label: lang === 'es' ? 'IA' : 'AI' },
+    { id: 'design', label: 'UI/UX' },
+    { id: 'social', label: 'Social Media' },
+    { id: 'media', label: 'Multimedia' },
+    { id: 'languages', label: lang === 'es' ? 'Idiomas' : 'Languages' },
   ];
 
   const visibleCategories = selectedCategory === 'all'
@@ -174,6 +151,7 @@ export default function SkillsHub({ t, lang }) {
           {filterTabs.map(tab => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setSelectedCategory(tab.id)}
               className={`${styles.tabBtn} ${selectedCategory === tab.id ? styles.activeTab : ''}`}
             >
@@ -191,7 +169,7 @@ export default function SkillsHub({ t, lang }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                transition={{ duration: 0.3, delay: idx * 0.04 }}
                 style={{
                   '--cat-accent': cat.accent,
                   '--cat-glow': cat.glow
@@ -212,20 +190,11 @@ export default function SkillsHub({ t, lang }) {
                   </div>
                 </div>
 
-                <div className={styles.skillsList}>
-                  {cat.skills.map(skill => (
-                    <div key={skill.id} className={styles.skillItem}>
-                      <div className={styles.skillIconWrapper}>
-                        {skill.icon}
-                      </div>
-                      <div className={styles.skillContent}>
-                        <div className={styles.skillTitle}>
-                          <span className={styles.skillName}>{skill.title}</span>
-                          <span className={styles.skillTag}>{skill.tag}</span>
-                        </div>
-                        <p className={styles.skillDesc}>{skill.desc}</p>
-                      </div>
-                    </div>
+                <div className={styles.pillGroup}>
+                  {cat.items.map(item => (
+                    <span key={item} className={styles.skillTag}>
+                      {item}
+                    </span>
                   ))}
                 </div>
               </motion.div>

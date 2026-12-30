@@ -29,27 +29,49 @@ export default function Navbar({ t, lang, toggleLang }) {
 
   // Scroll Spy logic
   useEffect(() => {
-    const sections = ['inicio', 'servicios', 'portfolio', 'sobre-mi', 'contacto'];
+    const sections = ['inicio', 'portfolio', 'sobre-mi', 'habilidades', 'cvs', 'contacto'];
     const observerOptions = {
       root: null,
-      rootMargin: '-40% 0px -40% 0px', // detects viewport center
+      rootMargin: '-20% 0px -55% 0px',
       threshold: 0
     };
+
+    const visibleSections = new Map();
 
     const observerCallback = (entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+          visibleSections.set(entry.target.id, entry.boundingClientRect.top);
+        } else {
+          visibleSections.delete(entry.target.id);
         }
       });
+
+      if (visibleSections.size > 0) {
+        let current = null;
+        let minDistance = Infinity;
+        const targetTop = window.innerHeight * 0.25;
+        visibleSections.forEach((top, id) => {
+          const dist = Math.abs(top - targetTop);
+          if (dist < minDistance) {
+            minDistance = dist;
+            current = id;
+          }
+        });
+        if (current) setActiveSection(current);
+      }
     };
 
     const intersectionObserver = new IntersectionObserver(observerCallback, observerOptions);
 
+    const observed = new Set();
     const observeSections = () => {
       sections.forEach(id => {
         const el = document.getElementById(id);
-        if (el) intersectionObserver.observe(el);
+        if (el && !observed.has(id)) {
+          intersectionObserver.observe(el);
+          observed.add(id);
+        }
       });
     };
 
@@ -86,7 +108,8 @@ export default function Navbar({ t, lang, toggleLang }) {
     { href: '#inicio', label: t.nav_home },
     { href: '#portfolio', label: t.nav_portfolio },
     { href: '#sobre-mi', label: t.nav_about },
-    { href: '#habilidades', label: 'Stack' },
+    { href: '#habilidades', label: lang === 'es' ? 'Habilidades' : 'Skills' },
+    { href: '#cvs', label: 'CVs' },
     { href: '#contacto', label: t.nav_contact },
   ];
 
@@ -140,17 +163,12 @@ export default function Navbar({ t, lang, toggleLang }) {
               <Linkedin size={18} />
             </a>
             <a
-              href={lang === 'es'
-                ? '/assets/Hernan%20Francini%20-%20CV%20Programador%20Frontend.pdf'
-                : '/assets/Hernan%20Francini%20-%20Resume%20Frontend%20Developer%20(EN).pdf'}
-              download={lang === 'es'
-                ? 'Hernan Francini - CV Programador Frontend.pdf'
-                : 'Hernan Francini - Resume Frontend Developer (EN).pdf'}
+              href="#cvs"
               className="btn btn-primary"
               style={{ padding: '6px 12px', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
             >
               <Download size={14} />
-              <span>{lang === 'es' ? 'CV' : 'CV'}</span>
+              <span>CV</span>
             </a>
             <button 
               className={styles.themeToggle} 
@@ -178,4 +196,3 @@ export default function Navbar({ t, lang, toggleLang }) {
     </>
   );
 }
-

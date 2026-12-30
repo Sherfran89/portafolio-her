@@ -5,11 +5,12 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ErrorBoundary from './components/ErrorBoundary';
 import { MotionConfig } from 'framer-motion';
-import { Download, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import styles from './App.module.css';
 
 // Lazy loaded components
 const SkillsHub = React.lazy(() => import('./components/SkillsHub'));
+const CVs = React.lazy(() => import('./components/CVs'));
 const Services = React.lazy(() => import('./components/Services'));
 const Workflow = React.lazy(() => import('./components/Workflow'));
 const Portfolio = React.lazy(() => import('./components/Portfolio'));
@@ -45,6 +46,7 @@ function AppContent() {
               <Portfolio t={t} lang={lang} />
               <About t={t} lang={lang} />
               <SkillsHub t={t} lang={lang} />
+              <CVs lang={lang} />
               <Contact t={t} lang={lang} />
 
               <section className={`section ${styles.moreSection}`}>
@@ -95,18 +97,6 @@ function AppContent() {
           </svg>
         </a>
 
-        <a 
-          href={lang === 'es'
-            ? '/assets/Hernan%20Francini%20-%20CV%20Programador%20Frontend.pdf'
-            : '/assets/Hernan%20Francini%20-%20Resume%20Frontend%20Developer%20(EN).pdf'}
-          download={lang === 'es'
-            ? 'Hernan Francini - CV Programador Frontend.pdf'
-            : 'Hernan Francini - Resume Frontend Developer (EN).pdf'}
-          className={styles.cvFloat} 
-          title={lang === 'es' ? 'Descargar CV' : 'Download CV'}
-        >
-          <Download size={24} />
-        </a>
       </div>
     </>
   );
@@ -121,4 +111,3 @@ export default function App() {
     </MotionConfig>
   );
 }
-

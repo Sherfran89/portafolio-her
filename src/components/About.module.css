@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   gap: 80px;
-  align-items: center;
+  align-items: start;
 }
 
 .aboutText {
@@ -162,17 +162,22 @@
   flex: 1;
   display: flex;
   gap: 30px;
+  align-items: stretch;
 }
 
 .statBox {
+  flex: 1;
   background: rgba(255, 255, 255, 0.03);
-  padding: 40px 30px;
+  padding: 36px 28px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
   text-align: center;
-  min-width: 160px;
+  min-width: 190px;
   backdrop-filter: blur(10px);
   transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .statBox:hover {
@@ -184,14 +189,19 @@
 .statNum {
   display: block;
   font-family: var(--font-heading);
-  font-size: 3.5rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   font-weight: 800;
   color: var(--text-main);
-  line-height: 1;
+  line-height: 1.1;
   margin-bottom: 12px;
+  padding: 0 4px;
   background: linear-gradient(135deg, #fff, var(--text-muted));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.valueDesc {
+  margin-bottom: 16px;
 }
 
 .statLabel {

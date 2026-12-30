@@ -1,17 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Eye, Github, Linkedin } from 'lucide-react';
-import CVModal from './CVModal';
+import { Github, Linkedin } from 'lucide-react';
 import styles from './About.module.css';
 
 export default function About({ t, lang }) {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedPdf, setSelectedPdf] = useState({ url: '', title: '' });
-
-  const openCv = (url, title) => {
-    setSelectedPdf({ url, title });
-    setModalOpen(true);
-  };
 
   // Parsing bold text if needed
   const renderHTML = (htmlString) => {
@@ -30,7 +22,7 @@ export default function About({ t, lang }) {
           transition={{ duration: 0.8 }}
         >
           <div className="section-header" style={{ textAlign: 'left', marginBottom: '32px' }}>
-            <p className="subtitle">{t.about_subtitle}</p>
+            <p className="eyebrow">{t.about_eyebrow}</p>
             <h2>{t.about_title}</h2>
           </div>
           
@@ -47,7 +39,7 @@ export default function About({ t, lang }) {
             {t.about_highlight}
           </div>
 
-          <div className={styles.cvButtons} style={{ marginBottom: '16px' }}>
+          <div className={styles.cvButtons}>
             <a
               href="https://github.com/Sherfran89"
               target="_blank"
@@ -66,37 +58,6 @@ export default function About({ t, lang }) {
               <Linkedin size={18} />
               LinkedIn
             </a>
-          </div>
-
-          <div className={styles.cvButtons}>
-            <motion.button 
-              onClick={() => openCv(
-                lang === 'es'
-                  ? '/assets/Hernan%20Francini%20-%20CV%20Programador%20Frontend.pdf'
-                  : '/assets/Hernan%20Francini%20-%20Resume%20Frontend%20Developer%20(EN).pdf',
-                t.about_cv_dev
-              )}
-              className="btn btn-primary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Eye size={18} />
-              {t.about_cv_dev}
-            </motion.button>
-            <motion.button 
-              onClick={() => openCv(
-                lang === 'es'
-                  ? '/assets/Hernan%20Francini%20-%20CV%20Community%20Manager.pdf'
-                  : '/assets/Hernan%20Francini%20-%20Resume%20Community%20Manager%20(EN).pdf',
-                t.about_cv_cm
-              )}
-              className="btn btn-secondary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Eye size={18} />
-              {t.about_cv_cm}
-            </motion.button>
           </div>
         </motion.div>
 
@@ -210,7 +171,7 @@ export default function About({ t, lang }) {
           viewport={{ once: true }}
         >
           <h2 className={styles.valueTitle} dangerouslySetInnerHTML={renderHTML(t.value_title)}></h2>
-          <p>{t.value_desc1}</p>
+          <p className={styles.valueDesc}>{t.value_desc1}</p>
           <p>{t.value_desc2}</p>
         </motion.div>
         
@@ -237,14 +198,6 @@ export default function About({ t, lang }) {
           </motion.div>
         </div>
       </div>
-
-      <CVModal 
-        isOpen={modalOpen} 
-        onClose={() => setModalOpen(false)} 
-        pdfUrl={selectedPdf.url} 
-        title={selectedPdf.title} 
-        lang={lang} 
-      />
     </section>
   );
 }

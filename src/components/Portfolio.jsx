@@ -67,7 +67,7 @@ export default function Portfolio({ t, lang }) {
         onClick={() => handleCardClick(proj)}
       >
         <div className={styles.portImg}>
-          {/* TODO: Si mockup_dashboard_financiero.png sigue mostrando skeleton loaders grises, reemplázala en public/assets/mockup_dashboard_financiero.png por una captura con datos reales cargados. */}
+          {/* TODO: reemplazar /assets/mockup_dashboard_financiero.png por la imagen real del Dashboard Financiero (la captura actual muestra skeletons). */}
           <LazyImage
             src={proj.image}
             alt={proj.title[lang]}

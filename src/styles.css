@@ -81,6 +81,15 @@ h1, h2, h3, h4 {
   margin-top: 16px;
 }
 
+.eyebrow {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 16px;
+}
+
 .gradient-text {
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
   background-clip: text;

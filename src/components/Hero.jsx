@@ -10,6 +10,12 @@ export default function Hero({ t, lang = 'es' }) {
     return { __html: t.hero_title.replace('Hernán', '<span class="gradient-text">Hernán</span>') };
   };
 
+  const renderPills = () => {
+    return t.hero_pills.map((pill, idx) => (
+      <span key={idx} className={styles.heroPill}>{pill}</span>
+    ));
+  };
+
   return (
     <section id="inicio" className={styles.hero}>
       <div className={styles.heroBg}>
@@ -40,6 +46,10 @@ export default function Hero({ t, lang = 'es' }) {
           <p className={styles.description}>
             {t.hero_desc}
           </p>
+
+          <div className={styles.heroPills}>
+            {renderPills()}
+          </div>
           
           <div className={styles.heroButtons}>
             <MagneticButton 
@@ -50,12 +60,7 @@ export default function Hero({ t, lang = 'es' }) {
               <ArrowRight size={18} />
             </MagneticButton>
             <MagneticButton 
-              href={lang === 'es'
-                ? '/assets/Hernan%20Francini%20-%20CV%20Programador%20Frontend.pdf'
-                : '/assets/Hernan%20Francini%20-%20Resume%20Frontend%20Developer%20(EN).pdf'}
-              download={lang === 'es'
-                ? 'Hernan Francini - CV Programador Frontend.pdf'
-                : 'Hernan Francini - Resume Frontend Developer (EN).pdf'}
+              href="#cvs" 
               className="btn btn-secondary"
             >
               <Download size={18} />

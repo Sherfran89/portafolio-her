@@ -303,180 +303,160 @@ export const projects = [
   {
     featured: true,
     category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
+    kind: { es: "App Web · Integración IA", en: "Web App · AI Integration" },
     github: "https://github.com/Sherfran89/nexus-ai",
     image: "/assets/mockup_nexus_ai.png",
     link: "https://github.com/Sherfran89/nexus-ai",
     stack: ["React", "Google Gemini API", "IndexedDB", "CSS"],
-    impact: { es: "En desarrollo / Proyecto personal", en: "In development / Personal project" },
+    impact: { es: "Reducción de tiempos de redacción con persistencia offline-first", en: "Faster content drafting with offline-first persistence" },
     title: { es: "Nexus AI Content Gen", en: "Nexus AI Content Gen" },
-    desc: { es: "Aplicación web para generar contenido de marketing multi-plataforma con Google Gemini y almacenamiento local.", en: "Web app for multi-platform marketing content generation using Google Gemini and local storage." }
+    desc: { es: "Plataforma web que automatiza la creación de contenido para redes y campañas multiplataforma mediante Google Gemini API. Incluye persistencia local con IndexedDB para guardar, editar y reutilizar borradores sin depender de un servidor externo, agilizando el flujo editorial de marcas y creadores.", en: "Web platform automating multi-platform social and campaign content creation via Google Gemini API, with local IndexedDB persistence to save, edit, and reuse drafts offline." }
   },
   {
     featured: true,
     category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
+    kind: { es: "E-Commerce · Arquitectura Moderna", en: "E-Commerce · Modern Architecture" },
     github: "https://github.com/Sherfran89/ecommerce-headless-pro",
     image: "/assets/mockup_ecommerce_headless.png",
     link: "https://github.com/Sherfran89/ecommerce-headless-pro",
     stack: ["Next.js 15", "React 19", "Zustand", "Stripe", "Tailwind v4"],
-    impact: { es: "En desarrollo / Proyecto personal", en: "In development / Personal project" },
+    impact: { es: "Flujo de compra integral con estado global y pasarela Stripe", en: "End-to-end purchase flow with global state and Stripe checkout" },
     title: { es: "E-Commerce Headless Pro", en: "E-Commerce Headless Pro" },
-    desc: { es: "Tienda e-commerce headless con Next.js 15, gestión de carrito con Zustand e integración de checkout Stripe.", en: "Headless e-commerce storefront with Next.js 15, Zustand cart state, and Stripe checkout integration." }
+    desc: { es: "Tienda online de arquitectura headless construida con Next.js 15 y React 19 para ofrecer navegación rápida y escalable. Integra gestión de carrito reactiva con Zustand y flujo de pago conectado a Stripe, cubriendo el recorrido completo de compra desde el catálogo hasta el checkout.", en: "Headless online store built with Next.js 15 and React 19 for fast, scalable browsing. Integrates reactive Zustand cart state and Stripe checkout from catalog to payment." }
   },
   {
     featured: true,
     category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
+    kind: { es: "Productividad · Interfaz Interactiva", en: "Productivity · Interactive UI" },
     github: "https://github.com/Sherfran89/realtime-productivity-board",
     image: "/assets/mockup_productivity_board.png",
     link: "https://github.com/Sherfran89/realtime-productivity-board",
     stack: ["React", "@dnd-kit", "Zustand", "TypeScript"],
-    impact: { es: "En desarrollo / Proyecto personal", en: "In development / Personal project" },
+    impact: { es: "UX fluida en tiempo real y base de código tipada con TypeScript", en: "Smooth real-time UX on a strictly typed TypeScript codebase" },
     title: { es: "Productivity Board", en: "Productivity Board" },
-    desc: { es: "Tablero de tareas estilo Kanban con drag & drop (@dnd-kit), estado optimista con Zustand y tipado TypeScript.", en: "Kanban task board with drag & drop (@dnd-kit), optimistic Zustand state, and TypeScript typing." }
+    desc: { es: "Tablero de gestión de tareas estilo Kanban con arrastrar y soltar (@dnd-kit), actualizaciones optimistas de estado mediante Zustand y tipado estricto en TypeScript. Pensado para organizar flujos de trabajo en tiempo real con una interfaz ágil y sin recargas.", en: "Kanban task board with drag & drop (@dnd-kit), optimistic Zustand state updates, and strict TypeScript typing for smooth real-time workflows without page reloads." }
   },
   {
     featured: true,
     category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
+    kind: { es: "Visualización de Datos · Analítica", en: "Data Visualization · Analytics" },
     github: "https://github.com/Sherfran89/dashboard-financiero",
     image: "/assets/mockup_dashboard_financiero.png",
     link: "https://github.com/Sherfran89/dashboard-financiero",
     stack: ["React", "Recharts", "Zustand", "JavaScript"],
-    impact: { es: "En desarrollo / Proyecto personal", en: "In development / Personal project" },
+    impact: { es: "Lectura clara de métricas clave con gráficos interactivos", en: "Clear visibility into key metrics with interactive charts" },
     title: { es: "Dashboard Financiero", en: "Financial Dashboard" },
-    desc: { es: "Panel interactivo de visualización de métricas y gráficos financieros con Recharts y estado global en Zustand.", en: "Interactive dashboard visualizing financial metrics and charts with Recharts and Zustand state." }
-  },
-  {
-    category: "practice",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
-    github: "https://github.com/Sherfran89/Mario-Game",
-    image: "/assets/mockup_mario.png",
-    link: "https://sherfran89.github.io/Mario-Game/",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    title: { es: "Mario Game", en: "Mario Game" },
-    desc: { es: "Práctica inicial: juego clásico interactivo en navegador con animaciones CSS y detección básica de colisiones.", en: "Early practice: classic interactive browser game with CSS animations and basic collision detection." }
-  },
-  {
-    category: "practice",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
-    github: "https://github.com/Sherfran89/calculator",
-    image: "/assets/mockup_calculadora.png",
-    link: "https://sherfran89.github.io/calculator/",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    title: { es: "Calculadora Web", en: "Web Calculator" },
-    desc: { es: "Práctica inicial: calculadora web responsiva con operaciones encadenadas en JavaScript puro.", en: "Early practice: responsive web calculator with chained operations in vanilla JavaScript." }
+    desc: { es: "Panel interactivo para centralizar y analizar métricas financieras mediante gráficos dinámicos en Recharts. Utiliza Zustand para sincronizar filtros y vistas en tiempo real, facilitando la lectura rápida de indicadores clave para la toma de decisiones.", en: "Interactive dashboard centralizing financial metrics with dynamic Recharts visualizations and Zustand-synced filters for quick decision-making." }
   },
   {
     category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
+    kind: { es: "Landing Comercial · Proyecto propio", en: "Commercial Landing · Personal project" },
     github: null,
     image: "/assets/mockup_pixelstudio.png",
     link: "https://pixelstudiocba.netlify.app",
     stack: ["React", "Framer Motion"],
     title: { es: "Pixel Studio", en: "Pixel Studio" },
-    desc: { es: "Landing page para estudio creativo, optimizada para carga móvil primero (React + Framer Motion).", en: "Landing page for a creative studio, optimized for mobile-first loading (React + Framer Motion)." }
+    desc: { es: "Landing page orientada a conversión para estudio creativo, desarrollada con enfoque mobile-first en React y microinteracciones con Framer Motion para reforzar la identidad de marca y guiar al usuario hacia la consulta.", en: "Conversion-oriented landing page for a creative studio built mobile-first with React and Framer Motion micro-interactions." }
   },
   {
     category: "dev",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
-    github: null,
-    image: "/assets/mockup_astroweb.png",
-    link: "https://astrologiaweb.netlify.app",
-    stack: ["React", "CSS3"],
-    title: { es: "Astrología Web", en: "Astrology Web" },
-    desc: { es: "Sitio web temático sobre astrología con interfaz interactiva y diseño responsivo.", en: "Astrology-themed website with interactive interface and responsive design." }
-  },
-  {
-    category: "dev",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
-    github: null,
-    image: "/assets/mockup_eternia.png",
-    link: "https://eterniaonline.netlify.app",
-    stack: ["HTML5", "CSS3", "JavaScript"],
-    title: { es: "Eternia Online", en: "Eternia Online" },
-    desc: { es: "Sitio web de temática gaming y comunidad con maquetación semántica responsiva.", en: "Gaming and community themed website with responsive semantic markup." }
-  },
-  {
-    category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
-    github: null,
-    image: "/assets/mockup_xeneize.png",
-    link: "https://xeneizehub.netlify.app",
-    stack: ["React", "API REST"],
-    title: { es: "Xeneize Hub", en: "Xeneize Hub" },
-    desc: { es: "Sitio web informativo para fanáticos de fútbol con interfaz responsiva y secciones de noticias/datos.", en: "Informational website for football fans with responsive interface and news/stats sections." }
-  },
-  {
-    category: "dev",
-    kind: { es: "Proyecto propio", en: "Personal project" },
+    kind: { es: "Web App · Consumo de API", en: "Web App · API Integration" },
     github: null,
     image: "/assets/mockup_pelisreco.png",
     link: "https://pelis-reco.netlify.app",
     stack: ["React", "API REST"],
     title: { es: "Pelis Reco", en: "Pelis Reco" },
-    desc: { es: "Aplicación web de recomendación y búsqueda de películas consumiendo una API externa.", en: "Movie search and recommendation web app consuming an external API." }
+    desc: { es: "Buscador y recomendador de películas conectado a una API externa en tiempo real, con renderizado dinámico de fichas y navegación ágil orientada al descubrimiento de contenido.", en: "Movie search and recommendation app connected to an external API with dynamic cards and fast discovery navigation." }
   },
   {
     category: "dev",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
+    kind: { es: "Portal Informativo · Proyecto propio", en: "News Portal · Personal project" },
+    github: null,
+    image: "/assets/mockup_xeneize.png",
+    link: "https://xeneizehub.netlify.app",
+    stack: ["React", "API REST"],
+    title: { es: "Xeneize Hub", en: "Xeneize Hub" },
+    desc: { es: "Sitio web informativo para comunidad deportiva que centraliza noticias y datos actualizados vía API REST, diseñado para una lectura rápida desde dispositivos móviles.", en: "Informational sports community site centralizing news and updated data via REST API for fast mobile reading." }
+  },
+  {
+    category: "dev",
+    kind: { es: "E-Commerce · Concepto", en: "E-Commerce · Concept" },
     github: null,
     image: "/assets/mockup_compraloYa.png",
     link: "https://compraloya-shop.netlify.app",
     stack: ["React", "CSS3"],
     title: { es: "CompraloYa Shop", en: "CompraloYa Shop" },
-    desc: { es: "Demo de tienda e-commerce con catálogo de productos y flujo básico de carrito.", en: "E-commerce storefront demo with product catalog and basic cart flow." }
+    desc: { es: "Prototipo funcional de tienda online con catálogo estructurado y flujo de carrito en React, enfocado en una experiencia de exploración simple y directa.", en: "Functional online store prototype with structured catalog and React cart flow focused on simple browsing." }
   },
   {
     category: "dev",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
+    kind: { es: "Landing de Servicios · Concepto", en: "Services Landing · Concept" },
     github: null,
     image: "/assets/mockup_aurum.png",
     link: "https://aurum-estetica.netlify.app",
     stack: ["React", "CSS3"],
     title: { es: "Aurum Estética", en: "Aurum Esthetics" },
-    desc: { es: "Landing page de concepto para centro de estética con secciones de servicios y contacto.", en: "Concept landing page for an esthetics center with services and contact sections." }
+    desc: { es: "Página comercial para centro de estética diseñada para presentar servicios con jerarquía visual clara y reducir fricción en el contacto desde el celular.", en: "Commercial page for an esthetics center with clear visual hierarchy and frictionless mobile contact." }
   },
   {
     category: "dev",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
+    kind: { es: "Landing de Servicios · Concepto", en: "Services Landing · Concept" },
     github: null,
     image: "/assets/mockup_titan.png",
     link: "https://titan-forge.netlify.app",
     stack: ["React", "CSS3"],
     title: { es: "Titan Forge", en: "Titan Forge" },
-    desc: { es: "Landing page de concepto para gimnasio con planes y diseño adaptado a móvil.", en: "Concept landing page for a gym with membership plans and mobile-friendly layout." }
+    desc: { es: "Landing page para gimnasio orientada a la presentación comparativa de planes y membresías, con estructura responsive adaptada al tráfico móvil.", en: "Gym landing page comparing plans and memberships with a mobile-responsive structure." }
   },
   {
     category: "dev",
-    kind: { es: "Concepto / Demo", en: "Concept / Demo" },
+    kind: { es: "Vitrina Digital · Concepto", en: "Digital Showcase · Concept" },
     github: null,
     image: "/assets/mockup_atelier.png",
     link: "https://atelierisabella.netlify.app",
     stack: ["React", "CSS3"],
     title: { es: "Atelier Isabella", en: "Atelier Isabella" },
-    desc: { es: "Portafolio/vitrina digital de concepto con estética minimalista y diseño responsivo.", en: "Concept digital showcase/portfolio with minimalist aesthetics and responsive layout." }
+    desc: { es: "Portafolio y vidriera digital de estética minimalista que prioriza la presentación visual y una navegación limpia en cualquier pantalla.", en: "Minimalist digital showcase prioritizing visual presentation and clean navigation on any screen." }
   },
   {
     category: "dev",
-    kind: { es: "Diseño UI/UX (Figma)", en: "UI/UX Design (Figma)" },
+    kind: { es: "Sitio Interactivo · Concepto", en: "Interactive Site · Concept" },
+    github: null,
+    image: "/assets/mockup_astroweb.png",
+    link: "https://astrologiaweb.netlify.app",
+    stack: ["React", "CSS3"],
+    title: { es: "Astrología Web", en: "Astrology Web" },
+    desc: { es: "Aplicación web temática con interfaz interactiva y diseño responsive en React, enfocada en la exploración intuitiva de contenidos.", en: "Themed web application with an interactive, responsive React interface for intuitive content exploration." }
+  },
+  {
+    category: "dev",
+    kind: { es: "Sitio Temático · Concepto", en: "Themed Site · Concept" },
+    github: null,
+    image: "/assets/mockup_eternia.png",
+    link: "https://eterniaonline.netlify.app",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    title: { es: "Eternia Online", en: "Eternia Online" },
+    desc: { es: "Web de temática gaming y comunidad construida con HTML semántico, CSS3 y JavaScript, optimizada para buena estructura visual y lectura fluida.", en: "Gaming and community website built with semantic HTML, CSS3, and JavaScript for clean structure and smooth reading." }
+  },
+  {
+    category: "dev",
+    kind: { es: "Diseño UI/UX · Caso real", en: "UI/UX Design · Real case" },
     github: null,
     image: "/assets/mockup_ecommerce_headless.png",
     link: "https://www.figma.com/design/MHrZvhIfkQR3pgPE1hDF6G/Sellecta---Proyecto-1--E-Commerce-Industrial?m=auto&t=XZ28bEBnaIzfMnJi-6",
     stack: ["Figma", "UI/UX", "E-Commerce"],
     title: { es: "Sellecta - E-Commerce Industrial", en: "Sellecta - Industrial E-Commerce" },
-    desc: { es: "Diseño UI/UX y prototipo en Figma para tienda e-commerce industrial.", en: "UI/UX design and Figma prototype for an industrial e-commerce store." }
+    desc: { es: "Diseño de interfaz y prototipo navegable en Figma para tienda e-commerce del sector industrial, estructurado para facilitar la búsqueda de productos técnicos y el proceso de cotización o compra.", en: "UI design and navigable Figma prototype for an industrial e-commerce store structured for technical product search and quoting." }
   },
   {
     category: "dev",
-    kind: { es: "Diseño UI/UX (Figma)", en: "UI/UX Design (Figma)" },
+    kind: { es: "Diseño Web Interactivo · Figma Sites", en: "Interactive Web Design · Figma Sites" },
     github: null,
     image: "/assets/mockup_dashboard_financiero.png",
     link: "https://www.figma.com/site/BvEhvfQvg7pqDXfmKyyhdL/Gestionar-2026--Copy-?t=XZ28bEBnaIzfMnJi-6",
     stack: ["Figma", "Figma Sites", "UI/UX"],
     title: { es: "Gestionar 2026", en: "Gestionar 2026" },
-    desc: { es: "Diseño y prototipo web interactivo realizado en Figma Sites.", en: "Interactive web design and prototype built in Figma Sites." }
+    desc: { es: "Diseño visual y prototipo web interactivo en Figma Sites orientado a presentar la propuesta institucional de forma clara, moderna y lista para pasar a desarrollo.", en: "Visual design and interactive web prototype in Figma Sites presenting the institutional proposal clearly and ready for development." }
   },
   // Social Media Manager Projects
   {
@@ -493,7 +473,7 @@ export const projects = [
       "/assets/logos/crea_8_logotipos_202603180043.jpeg",
     ],
     title: { es: "Diseño de Logos", en: "Logo Design" },
-    desc: { es: "Creación de identidad visual y logotipos profesionales para marcas y emprendimientos.", en: "Professional logo and visual identity creation for brands and businesses." }
+    desc: { es: "Desarrollo de identidades visuales y logotipos pensados para diferenciar marcas y mantener coherencia gráfica en canales digitales e impresos.", en: "Visual identity and logo development to differentiate brands and keep graphic consistency across digital and print channels." }
   },
   {
     category: "social",
@@ -506,7 +486,7 @@ export const projects = [
       "/assets/social_mcdonalds.jpg",
     ],
     title: { es: "Flyers Publicitarios", en: "Advertising Flyers" },
-    desc: { es: "Diseño de flyers promocionales y piezas gráficas para distintas marcas, eventos y campañas publicitarias.", en: "Design of promotional flyers and graphic pieces for various brands, events, and advertising campaigns." }
+    desc: { es: "Piezas gráficas promocionales diseñadas para campañas de pauta, lanzamientos y eventos, con jerarquía visual enfocada en captar atención y generar acción.", en: "Promotional graphic pieces designed for paid campaigns, launches, and events with visual hierarchy built to drive action." }
   },
   {
     category: "social",
@@ -522,7 +502,7 @@ export const projects = [
       "/assets/modelos/Young_adult_sitting_loading_dock_a0fa1fde0e.jpeg",
     ],
     title: { es: "Fotos de Modelos", en: "Model Photos" },
-    desc: { es: "Fotografía y dirección de arte para modelos, lookbooks y campañas de moda con enfoque editorial.", en: "Photography and art direction for models, lookbooks, and fashion campaigns with editorial focus." }
+    desc: { es: "Producción fotográfica y dirección de arte de enfoque editorial para lookbooks y campañas de moda orientadas a redes sociales.", en: "Editorial photography and art direction for lookbooks and social media fashion campaigns." }
   },
   {
     category: "social",
@@ -541,7 +521,7 @@ export const projects = [
       "/assets/productos/Woman_holding_pineapple_202603171801.jpeg",
     ],
     title: { es: "Fotos de Productos", en: "Product Photos" },
-    desc: { es: "Fotografía de producto con foco en composición, iluminación y edición para e-commerce y catálogos.", en: "Product photography focused on composition, lighting, and editing for e-commerce and catalogs." }
+    desc: { es: "Fotografía de producto con cuidado de iluminación, composición y retoque digital para mejorar la presentación en catálogos y tiendas e-commerce.", en: "Product photography with careful lighting, composition, and retouching for catalogs and e-commerce stores." }
   },
   {
     category: "social",
@@ -556,7 +536,7 @@ export const projects = [
       "/assets/lifestyle/Woman_taking_mirror_202603172137.jpeg",
     ],
     title: { es: "Lifestyle & iPhone", en: "Lifestyle & iPhone" },
-    desc: { es: "Captura de momentos auténticos y contenido estético 'casual' optimizado para redes sociales utilizando dispositivos móviles de alta gama.", en: "Capture of authentic moments and 'casual' aesthetic content optimized for social media using high-end mobile devices." }
+    desc: { es: "Creación de contenido visual auténtico y nativo de redes sociales con producción ágil en iPhone, pensado para conectar con la audiencia en Instagram y TikTok.", en: "Authentic, social-native visual content produced on iPhone to connect with audiences on Instagram and TikTok." }
   },
   {
     category: "social",
@@ -571,16 +551,16 @@ export const projects = [
       "/assets/infografias/Infografía_tipos_de_202603172212.jpeg",
     ],
     title: { es: "Infografías", en: "Infographics" },
-    desc: { es: "Diseño de infografías informativas, calendarios y piezas visuales educativas para redes sociales.", en: "Design of informative infographics, calendars, and educational visual pieces for social media." }
+    desc: { es: "Piezas educativas y calendarios visuales que sintetizan información compleja en formatos fáciles de guardar y compartir en redes sociales.", en: "Educational pieces and visual calendars turning complex information into shareable social media formats." }
   },
-  // Extra - Music, Voice, Video
+  // Extra - Video, Voice, Music
   {
     category: "media",
-    image: "/assets/mockup_music.png",
+    image: "/assets/mockup_video.png",
     link: "gallery",
-    youtubeIds: ["oodbsIXCb2A", "SVpwNSaaQ7k", "QCwv0_ZvFKw"],
-    title: { es: "Producción Musical", en: "Music Production" },
-    desc: { es: "Composición y producción de jingles, música de fondo e identidad sonora para marcas y proyectos audiovisuales.", en: "Composition and production of jingles, background music, and sonic identity for brands and audiovisual projects." }
+    youtubeIds: ["FM8jpEvwBRc", "C2yjyIduTMo", "TWHiTfw0Y54"],
+    title: { es: "Edición de Video", en: "Video Editing" },
+    desc: { es: "Montaje dinámico, corrección de color y ritmo narrativo adaptado a formatos cortos (Reels, TikTok, Shorts), anuncios y piezas institucionales.", en: "Dynamic editing, color correction, and narrative pacing tailored to Reels, TikTok, Shorts, ads, and institutional videos." }
   },
   {
     category: "media",
@@ -588,14 +568,35 @@ export const projects = [
     link: "gallery",
     youtubeIds: ["Ohfy78llB8E", "osEP1P4A-KM"],
     title: { es: "Voz en Off", en: "Voice Over" },
-    desc: { es: "Narraciones profesionales, doblaje y spots publicitarios con una identidad vocal única para potenciar cualquier mensaje.", en: "Professional voice-over for ads, corporate videos, e-learning, and social media content." }
+    desc: { es: "Locución comercial, narraciones y doblaje con dicción clara e identidad vocal adaptable a campañas publicitarias, videos explicativos y contenido de marca.", en: "Commercial voice-over, narration, and dubbing adaptable to ad campaigns, explainer videos, and brand content." }
   },
   {
     category: "media",
-    image: "/assets/mockup_video.png",
+    image: "/assets/mockup_music.png",
     link: "gallery",
-    youtubeIds: ["FM8jpEvwBRc", "C2yjyIduTMo", "TWHiTfw0Y54"],
-    title: { es: "Edición de Video", en: "Video Editing" },
-    desc: { es: "Montaje audiovisual, corrección de color y storytelling dinámico para redes sociales, publicidad y contenido institucional.", en: "Audiovisual editing, color correction, and dynamic storytelling for social media, advertising, and institutional content." }
+    youtubeIds: ["oodbsIXCb2A", "SVpwNSaaQ7k", "QCwv0_ZvFKw"],
+    title: { es: "Producción Musical", en: "Music Production" },
+    desc: { es: "Composición de jingles, cortinas e identidad sonora original para potenciar la recordación de marcas y proyectos audiovisuales.", en: "Original jingles, background tracks, and sonic identity to boost brand recall in audiovisual projects." }
+  },
+  // Prácticas iniciales (al final del listado)
+  {
+    category: "practice",
+    kind: { es: "Práctica inicial", en: "Early practice" },
+    github: "https://github.com/Sherfran89/Mario-Game",
+    image: "/assets/mockup_mario.png",
+    link: "https://sherfran89.github.io/Mario-Game/",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    title: { es: "Mario Game", en: "Mario Game" },
+    desc: { es: "Práctica de fundamentos frontend: juego clásico en navegador con animaciones CSS y lógica de colisiones en JavaScript puro.", en: "Frontend fundamentals practice: classic browser game with CSS animations and collision logic in vanilla JavaScript." }
+  },
+  {
+    category: "practice",
+    kind: { es: "Práctica inicial", en: "Early practice" },
+    github: "https://github.com/Sherfran89/calculator",
+    image: "/assets/mockup_calculadora.png",
+    link: "https://sherfran89.github.io/calculator/",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    title: { es: "Calculadora Web", en: "Web Calculator" },
+    desc: { es: "Práctica de lógica en JavaScript puro: calculadora web responsiva con soporte para operaciones encadenadas.", en: "Vanilla JavaScript logic practice: responsive web calculator supporting chained operations." }
   }
 ];

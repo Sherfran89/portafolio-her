@@ -17,9 +17,9 @@ export default function Portfolio({ t, lang }) {
   const categories = [
     { id: 'all', label: t.filter_all },
     { id: 'dev', label: t.filter_dev },
-    { id: 'practice', label: lang === 'es' ? 'Prácticas iniciales' : 'Early practice' },
     { id: 'social', label: t.filter_social },
-    { id: 'media', label: t.filter_media }
+    { id: 'media', label: t.filter_media },
+    { id: 'practice', label: lang === 'es' ? 'Prácticas iniciales' : 'Early practice' }
   ];
 
   const filteredOtherProjects = filter === 'all'
@@ -41,113 +41,111 @@ export default function Portfolio({ t, lang }) {
   const getCategoryTag = (cat) => {
     switch (cat) {
       case 'dev': return 'Web App';
-      case 'practice': return lang === 'es' ? 'Práctica' : 'Practice';
-      case 'social': return lang === 'es' ? 'Diseño y Redes' : 'Design & Social';
+      case 'practice': return lang === 'es' ? 'Práctica inicial' : 'Early practice';
+      case 'social': return lang === 'es' ? 'Social Media & Diseño' : 'Design & Social';
       case 'media': return 'Multimedia';
       default: return 'Proyecto';
     }
   };
 
-  const renderProjectCard = (proj, idx) => (
-    <motion.div
-      key={proj.title[lang] + idx}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.28 }}
-      className={styles.portCard}
-      onClick={() => handleCardClick(proj)}
-    >
-      <div className={styles.portImg}>
-        <LazyImage
-          src={proj.image}
-          alt={proj.title[lang]}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-        {proj.kind && (
-          <span
-            style={{
-              position: 'absolute',
-              top: '12px',
-              left: '12px',
-              fontSize: '0.7rem',
-              fontWeight: 600,
-              padding: '4px 10px',
-              borderRadius: '999px',
-              background: 'rgba(10, 10, 15, 0.85)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
-              color: '#fff',
-              backdropFilter: 'blur(6px)'
-            }}
-          >
-            {proj.kind[lang]}
-          </span>
-        )}
-      </div>
-      <div className={styles.portInfo}>
-        <div>
-          <h3>{proj.title[lang]}</h3>
-          <p>{proj.desc[lang]}</p>
-          {proj.impact && (
-            <p className={styles.impactLine}>
-              <strong>{t.port_impact_label}</strong> {proj.impact[lang]}
-            </p>
+  const isGithubUrl = (url) => typeof url === 'string' && url.includes('github.com');
+
+  const renderProjectCard = (proj, idx) => {
+    const hasSeparateDemo = proj.link && proj.link !== '#' && proj.link !== 'gallery' && !isGithubUrl(proj.link);
+    const repoUrl = (proj.github && proj.github !== '#')
+      ? proj.github
+      : (isGithubUrl(proj.link) ? proj.link : null);
+
+    return (
+      <motion.div
+        key={proj.title[lang] + idx}
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.28 }}
+        className={styles.portCard}
+        onClick={() => handleCardClick(proj)}
+      >
+        <div className={styles.portImg}>
+          {/* TODO: Si mockup_dashboard_financiero.png sigue mostrando skeleton loaders grises, reemplázala en public/assets/mockup_dashboard_financiero.png por una captura con datos reales cargados. */}
+          <LazyImage
+            src={proj.image}
+            alt={proj.title[lang]}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+          />
+          {proj.kind && (
+            <span className={styles.kindBadge}>
+              {proj.kind[lang]}
+            </span>
           )}
         </div>
-        <div className={styles.cardFooter}>
-          <div className={styles.tags}>
-            {proj.stack && proj.stack.length > 0 ? (
-              proj.stack.map((tech) => (
-                <span key={tech} className={styles.tag}>{tech}</span>
-              ))
-            ) : (
-              <span className={styles.tag}>{getCategoryTag(proj.category)}</span>
+        <div className={styles.portInfo}>
+          <div>
+            <h3>{proj.title[lang]}</h3>
+            <p>{proj.desc[lang]}</p>
+            {proj.impact && (
+              <p className={styles.impactLine}>
+                <strong>{lang === 'es' ? 'Resultado / Valor:' : 'Result / Value:'}</strong> {proj.impact[lang]}
+              </p>
             )}
           </div>
-          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-            {proj.link === 'gallery' ? (
-              <button
-                type="button"
-                className="btn btn-primary"
-                style={{ padding: '7px 14px', fontSize: '0.82rem' }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleCardClick(proj);
-                }}
-              >
-                {lang === 'es' ? 'Ver Galería' : 'View Gallery'}
-              </button>
-            ) : (
-              proj.link && proj.link !== '#' && (
-                <a
-                  href={proj.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+          <div className={styles.cardFooter}>
+            <div className={styles.tags}>
+              {proj.stack && proj.stack.length > 0 ? (
+                proj.stack.map((tech) => (
+                  <span key={tech} className={styles.tag}>{tech}</span>
+                ))
+              ) : (
+                <span className={styles.tag}>{getCategoryTag(proj.category)}</span>
+              )}
+            </div>
+            <div className={styles.cardActions}>
+              {proj.link === 'gallery' ? (
+                <button
+                  type="button"
                   className="btn btn-primary"
-                  style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                  onClick={(e) => e.stopPropagation()}
+                  style={{ padding: '7px 14px', fontSize: '0.82rem' }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleCardClick(proj);
+                  }}
                 >
-                  <ExternalLink size={14} /> {lang === 'es' ? 'Ver Demo' : 'Live Demo'}
-                </a>
-              )
-            )}
-            {proj.github && proj.github !== '#' && (
-              <a
-                href={proj.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-                style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Github size={14} /> {lang === 'es' ? 'Ver Código' : 'Source Code'}
-              </a>
-            )}
+                  {lang === 'es' ? 'Ver Galería' : 'View Gallery'}
+                </button>
+              ) : (
+                <>
+                  {hasSeparateDemo && (
+                    <a
+                      href={proj.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                      style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <ExternalLink size={14} /> {lang === 'es' ? 'Ver Demo' : 'Live Demo'}
+                    </a>
+                  )}
+                  {repoUrl && (
+                    <a
+                      href={repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={hasSeparateDemo ? 'btn btn-secondary' : 'btn btn-primary'}
+                      style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Github size={14} /> {hasSeparateDemo ? (lang === 'es' ? 'Ver Código' : 'Source Code') : (lang === 'es' ? 'Ver Repositorio' : 'View Repository')}
+                    </a>
+                  )}
+                </>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </motion.div>
-  );
+      </motion.div>
+    );
+  };
 
   return (
     <>

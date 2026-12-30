@@ -20,10 +20,15 @@ export default function Testimonials({ t, lang }) {
   const filtered = filter === 'all' ? testimonials : testimonials.filter(item => item.category === filter);
 
   useEffect(() => {
-    if (carouselRef.current) {
-      setWidth(carouselRef.current.scrollWidth - carouselRef.current.offsetWidth);
-    }
-  }, [filtered]);
+    const updateWidth = () => {
+      if (carouselRef.current) {
+        setWidth(Math.max(0, carouselRef.current.scrollWidth - carouselRef.current.offsetWidth));
+      }
+    };
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+    return () => window.removeEventListener('resize', updateWidth);
+  }, [filtered.length, filter]);
 
   const slideRef = useRef();
 

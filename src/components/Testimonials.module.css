@@ -74,9 +74,15 @@
 }
 
 .carouselViewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   cursor: grab;
   width: 100%;
+  scrollbar-width: none;
+}
+
+.carouselViewport::-webkit-scrollbar {
+  display: none;
 }
 
 .innerCarousel {

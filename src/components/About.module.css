@@ -1,6 +1,6 @@
 .about {
   background: linear-gradient(to right, rgba(139, 92, 246, 0.03), transparent);
-  overflow: hidden;
+  overflow-x: clip;
   position: relative;
 }
 

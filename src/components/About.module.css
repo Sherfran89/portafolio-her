@@ -13,6 +13,9 @@
 
 .aboutText {
   margin-bottom: 40px;
+  position: sticky;
+  top: 96px;
+  align-self: start;
 }
 
 .aboutText p {
@@ -129,6 +132,9 @@
   .aboutGrid {
     grid-template-columns: 1fr;
     gap: 60px;
+  }
+  .aboutText {
+    position: static;
   }
 }
 

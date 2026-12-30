@@ -71,7 +71,7 @@ export default function Portfolio({ t, lang }) {
           <LazyImage
             src={proj.image}
             alt={proj.title[lang]}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
+            style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center' }}
           />
           {proj.kind && (
             <span className={styles.kindBadge}>

@@ -18,40 +18,31 @@
 .blob1, .blob2, .blob3 {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.5;
-  animation: floatBlob 15s infinite alternate ease-in-out;
-  will-change: transform;
-  transform: translateZ(0);
+  pointer-events: none;
 }
 
 .blob1 {
-  top: -10%; left: -10%;
-  width: 400px; height: 400px;
-  background: var(--accent-primary);
+  top: -15%; left: -10%;
+  width: 550px; height: 550px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, transparent 70%);
 }
 
 .blob2 {
-  bottom: -10%; right: -10%;
-  width: 500px; height: 500px;
-  background: var(--accent-secondary);
-  animation-delay: -5s;
+  bottom: -15%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, transparent 70%);
 }
 
 .blob3 {
-  top: 40%; left: 60%;
-  width: 300px; height: 300px;
-  background: #3b82f6; /* Blueish accent */
-  animation-delay: -10s;
+  top: 35%; left: 55%;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
 }
 
 .glassOverlay {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 15, 0.4);
-  /* Eliminado backdrop-filter por alto impacto en rendimiento al hacer scroll */
-  will-change: transform;
-  transform: translateZ(0);
+  background: rgba(10, 10, 15, 0.35);
 }
 
 @keyframes floatBlob {
@@ -150,16 +141,12 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 110%;
-  height: 110%;
+  width: 115%;
+  height: 115%;
   border-radius: inherit;
-  background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
-  opacity: 0.2;
-  filter: blur(40px);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.22) 0%, rgba(168, 85, 247, 0.12) 45%, transparent 72%);
   z-index: 0;
-  animation: pulse 4s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-  transform: translateZ(0);
+  pointer-events: none;
 }
 
 .profileImage {

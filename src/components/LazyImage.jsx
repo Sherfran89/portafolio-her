@@ -10,6 +10,7 @@ export default function LazyImage({ src, alt, className = '', ...props }) {
         src={src}
         alt={alt}
         loading="lazy"
+        decoding="async"
         onLoad={() => setLoaded(true)}
         className={`${styles.image} ${loaded ? styles.loaded : ''}`}
         {...props}

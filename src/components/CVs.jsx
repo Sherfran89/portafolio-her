@@ -9,14 +9,6 @@ const CV_GROUPS = [
     label: { es: 'Desarrollo & IA', en: 'Dev & AI' },
     items: [
       {
-        label: 'Programador Frontend (ES)',
-        url: 'https://drive.google.com/file/d/1asJbu8MBfaQkRLuDQLmq2BP5yfQCvATs/view?usp=drivesdk',
-      },
-      {
-        label: 'Frontend Developer (EN)',
-        url: 'https://drive.google.com/file/d/1PyTSpnDExSwofA-yxFXhGJoAvv-94vmx/view?usp=drivesdk',
-      },
-      {
         label: 'Desarrollador Full-Stack',
         url: 'https://drive.google.com/file/d/1pf_1OcdQ0KbDRYU1p3Ey-tFFe1Ed3-iJ/view?usp=drivesdk',
       },
@@ -35,6 +27,10 @@ const CV_GROUPS = [
       {
         label: 'Soporte Técnico',
         url: 'https://drive.google.com/file/d/1ASVT10acHsApQLz0v4ge9yYCOG8mnIwo/view?usp=drivesdk',
+      },
+      {
+        label: 'Frontend Developer (EN)',
+        url: 'https://drive.google.com/file/d/1PyTSpnDExSwofA-yxFXhGJoAvv-94vmx/view?usp=drivesdk',
       },
     ],
   },

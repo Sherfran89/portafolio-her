@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, Suspense, startTransition } from 'react';
 import { ThemeProvider } from './components/ThemeProvider';
 import { translations } from './data';
 import Navbar from './components/Navbar';
@@ -54,7 +54,7 @@ function AppContent() {
                   <button
                     type="button"
                     className={styles.moreToggle}
-                    onClick={() => setShowMoreInfo(prev => !prev)}
+                    onClick={() => startTransition(() => setShowMoreInfo(prev => !prev))}
                     aria-expanded={showMoreInfo}
                   >
                     <span>
@@ -66,12 +66,12 @@ function AppContent() {
                   </button>
                 </div>
                 {showMoreInfo && (
-                  <>
+                  <Suspense fallback={<div style={{ minHeight: '240px' }} />}>
                     <Services t={t} lang={lang} />
                     <Workflow t={t} lang={lang} />
                     <Testimonials t={t} lang={lang} />
                     <FAQ t={t} />
-                  </>
+                  </Suspense>
                 )}
               </section>
             </Suspense>

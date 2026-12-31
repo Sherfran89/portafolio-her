@@ -93,6 +93,7 @@ export default function Hero({ t, lang = 'es' }) {
               width="450"
               height="562"
               loading="eager"
+              decoding="async"
               fetchPriority="high"
             />
           </div>

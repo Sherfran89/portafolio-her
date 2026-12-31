@@ -5,7 +5,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ErrorBoundary from './components/ErrorBoundary';
 import { MotionConfig } from 'framer-motion';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Copy, Check } from 'lucide-react';
 import styles from './App.module.css';
 
 // Lazy loaded components
@@ -24,7 +24,14 @@ function AppContent() {
     return localStorage.getItem('portfolio-lang') || 'es';
   });
   const [showMoreInfo, setShowMoreInfo] = useState(false);
+  const [footerCopied, setFooterCopied] = useState(false);
   const t = translations[lang];
+
+  const handleFooterCopy = () => {
+    navigator.clipboard.writeText('hernanfrancini89@gmail.com');
+    setFooterCopied(true);
+    setTimeout(() => setFooterCopied(false), 2000);
+  };
 
   useEffect(() => {
     localStorage.setItem('portfolio-lang', lang);
@@ -59,8 +66,8 @@ function AppContent() {
                   >
                     <span>
                       {lang === 'es'
-                        ? 'Servicios freelance, proceso, testimonios y FAQ'
-                        : 'Freelance services, process, testimonials & FAQ'}
+                        ? 'Ver servicios freelance y preguntas frecuentes'
+                        : 'View freelance services & FAQ'}
                     </span>
                     {showMoreInfo ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </button>
@@ -83,6 +90,18 @@ function AppContent() {
             <div className={styles.footerBrand}>
               <a href="#" className={styles.logo}>H.FRANCINI<span className={styles.dot}>.</span></a>
               <p>{t.footer_location}</p>
+              <div className={styles.footerEmailRow}>
+                <span>hernanfrancini89@gmail.com</span>
+                <button
+                  type="button"
+                  onClick={handleFooterCopy}
+                  className={styles.copyEmailBtn}
+                  aria-label={lang === 'es' ? 'Copiar email' : 'Copy email'}
+                >
+                  {footerCopied ? <Check size={14} /> : <Copy size={14} />}
+                  <span>{footerCopied ? (lang === 'es' ? '¡Copiado!' : 'Copied!') : (lang === 'es' ? 'Copiar email' : 'Copy email')}</span>
+                </button>
+              </div>
             </div>
             <div className={styles.footerLegal}>
               <p>{t.footer_rights}</p>

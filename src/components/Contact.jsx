@@ -143,23 +143,17 @@ export default function Contact({ t, lang }) {
                 </div>
                 <div className={styles.infoContent}>
                   <h4>Email</h4>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                     <p style={{ marginBottom: 0 }}>hernanfrancini89@gmail.com</p>
-                    <button 
+                    <button
+                      type="button"
                       onClick={handleCopy}
-                      title="Copiar email"
-                      style={{ 
-                        background: 'transparent', 
-                        border: 'none', 
-                        color: copied ? '#22c55e' : 'var(--text-muted)', 
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '4px'
-                      }}
+                      title={lang === 'es' ? 'Copiar email' : 'Copy email'}
+                      aria-label={lang === 'es' ? 'Copiar email' : 'Copy email'}
+                      className={styles.copyBtn}
                     >
-                      {copied ? <Check size={16} /> : <Copy size={16} />}
+                      {copied ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{copied ? (lang === 'es' ? '¡Copiado!' : 'Copied!') : (lang === 'es' ? 'Copiar email' : 'Copy email')}</span>
                     </button>
                   </div>
                 </div>
@@ -293,6 +287,16 @@ export default function Contact({ t, lang }) {
                 </div>
               )}
             </form>
+            <p className={styles.responseNote}>
+              {lang === 'es' ? 'Respondo en menos de 24 hs hábiles. ' : 'I reply within 24 business hours. '}
+              <a href="https://wa.me/5493548632095" target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              {' · '}
+              <a href="https://www.linkedin.com/in/hernan-francini-a75032231/" target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </p>
           </motion.div>
         </div>
       </div>

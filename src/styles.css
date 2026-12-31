@@ -128,7 +128,6 @@ h1, h2, h3, h4 {
   background-color: rgba(255, 255, 255, 0.05);
   color: var(--text-main);
   border: 1px solid var(--border-light);
-  backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
@@ -350,5 +349,19 @@ h1, h2, h3, h4 {
   .gallery-nav {
     width: 38px;
     height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

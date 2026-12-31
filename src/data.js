@@ -234,8 +234,8 @@ export const translations = {
       form_submit: "Send Message",
       form_success: "✅ Message sent successfully! I will reply soon.",
       form_error: "❌ An error occurred while sending the form.",
-      skills_title: "My Tech Stack",
-      skills_subtitle: "Skills and technologies organized by technical specialty",
+      skills_title: "Skills & Knowledge",
+      skills_subtitle: "Technologies, AI, design, digital strategy, and multimedia applied to real projects.",
       skills_cat_frontend: "Frontend Development",
       skills_cat_frontend_desc: "Modern, dynamic, and high-performance user interfaces.",
       skills_cat_backend: "Backend & Data",
@@ -314,7 +314,21 @@ export const projects = [
     stack: ["React", "Google Gemini API", "IndexedDB", "CSS"],
     impact: { es: "Reducción de tiempos de redacción con persistencia offline-first", en: "Faster content drafting with offline-first persistence" },
     title: { es: "Nexus AI Content Gen", en: "Nexus AI Content Gen" },
-    desc: { es: "Plataforma web que automatiza la creación de contenido para redes y campañas multiplataforma mediante Google Gemini API. Incluye persistencia local con IndexedDB para guardar, editar y reutilizar borradores sin depender de un servidor externo, agilizando el flujo editorial de marcas y creadores.", en: "Web platform automating multi-platform social and campaign content creation via Google Gemini API, with local IndexedDB persistence to save, edit, and reuse drafts offline." }
+    desc: { es: "Plataforma web que automatiza la creación de contenido para redes y campañas multiplataforma mediante Google Gemini API. Incluye persistencia local con IndexedDB para guardar, editar y reutilizar borradores sin depender de un servidor externo, agilizando el flujo editorial de marcas y creadores.", en: "Web platform automating multi-platform social and campaign content creation via Google Gemini API, with local IndexedDB persistence to save, edit, and reuse drafts offline." },
+    caseStudy: {
+      problem: {
+        es: "Crear borradores consistentes para múltiples redes y campañas consumía demasiado tiempo y obligaba a depender de herramientas dispersas.",
+        en: "Drafting consistent content across multiple social channels took too much time and relied on scattered tools."
+      },
+      built: {
+        es: "Una aplicación web en React integrada con Google Gemini API para generar contenido multiplataforma y un almacenamiento local para guardar, editar y reutilizar borradores.",
+        en: "A React web app integrated with Google Gemini API to generate multi-platform content plus local storage to save, edit, and reuse drafts."
+      },
+      decisions: {
+        es: "Persistencia offline-first con IndexedDB para no requerir backend externo, prompts estructurados para adaptar formatos y una interfaz ágil con CSS modular.",
+        en: "Offline-first persistence via IndexedDB to avoid external backend dependency, structured prompts for format adaptation, and a responsive CSS UI."
+      }
+    }
   },
   {
     featured: true,
@@ -326,7 +340,21 @@ export const projects = [
     stack: ["Next.js 15", "React 19", "Zustand", "Stripe", "Tailwind v4"],
     impact: { es: "Flujo de compra integral con estado global y pasarela Stripe", en: "End-to-end purchase flow with global state and Stripe checkout" },
     title: { es: "E-Commerce Headless Pro", en: "E-Commerce Headless Pro" },
-    desc: { es: "Tienda online de arquitectura headless construida con Next.js 15 y React 19 para ofrecer navegación rápida y escalable. Integra gestión de carrito reactiva con Zustand y flujo de pago conectado a Stripe, cubriendo el recorrido completo de compra desde el catálogo hasta el checkout.", en: "Headless online store built with Next.js 15 and React 19 for fast, scalable browsing. Integrates reactive Zustand cart state and Stripe checkout from catalog to payment." }
+    desc: { es: "Tienda online de arquitectura headless construida con Next.js 15 y React 19 para ofrecer navegación rápida y escalable. Integra gestión de carrito reactiva con Zustand y flujo de pago conectado a Stripe, cubriendo el recorrido completo de compra desde el catálogo hasta el checkout.", en: "Headless online store built with Next.js 15 and React 19 for fast, scalable browsing. Integrates reactive Zustand cart state and Stripe checkout from catalog to payment." },
+    caseStudy: {
+      problem: {
+        es: "Las tiendas tradicionales suelen acoplar catálogo, estado de carrito y checkout, dificultando la velocidad de navegación y el mantenimiento.",
+        en: "Traditional stores tightly couple catalog, cart state, and checkout, hurting browsing speed and maintainability."
+      },
+      built: {
+        es: "Una tienda online de arquitectura headless con catálogo responsivo, carrito reactivo y flujo de pago conectado a Stripe.",
+        en: "A headless online store featuring a responsive catalog, reactive cart, and Stripe-connected checkout flow."
+      },
+      decisions: {
+        es: "Uso de Next.js 15 y React 19 para una base escalable, Zustand para gestionar el estado global del carrito de forma simple y Tailwind CSS v4 para estilos consistentes.",
+        en: "Next.js 15 and React 19 for a scalable foundation, Zustand for lightweight global cart state, and Tailwind CSS v4 for consistent styling."
+      }
+    }
   },
   {
     featured: true,
@@ -338,7 +366,21 @@ export const projects = [
     stack: ["React", "@dnd-kit", "Zustand", "TypeScript"],
     impact: { es: "UX fluida en tiempo real y base de código tipada con TypeScript", en: "Smooth real-time UX on a strictly typed TypeScript codebase" },
     title: { es: "Productivity Board", en: "Productivity Board" },
-    desc: { es: "Tablero de gestión de tareas estilo Kanban con arrastrar y soltar (@dnd-kit), actualizaciones optimistas de estado mediante Zustand y tipado estricto en TypeScript. Pensado para organizar flujos de trabajo en tiempo real con una interfaz ágil y sin recargas.", en: "Kanban task board with drag & drop (@dnd-kit), optimistic Zustand state updates, and strict TypeScript typing for smooth real-time workflows without page reloads." }
+    desc: { es: "Tablero de gestión de tareas estilo Kanban con arrastrar y soltar (@dnd-kit), actualizaciones optimistas de estado mediante Zustand y tipado estricto en TypeScript. Pensado para organizar flujos de trabajo en tiempo real con una interfaz ágil y sin recargas.", en: "Kanban task board with drag & drop (@dnd-kit), optimistic Zustand state updates, and strict TypeScript typing for smooth real-time workflows without page reloads." },
+    caseStudy: {
+      problem: {
+        es: "Gestionar tareas entre columnas con interfaces lentas o sin tipado genera fricción al reorganizar prioridades y errores en el estado.",
+        en: "Managing tasks across columns with sluggish or untyped UIs causes friction when reprioritizing and leads to state bugs."
+      },
+      built: {
+        es: "Un tablero estilo Kanban con arrastrar y soltar entre columnas, edición directa y actualización instantánea de la vista sin recargar la página.",
+        en: "A Kanban board with drag-and-drop across columns, direct editing, and instant view updates without page reloads."
+      },
+      decisions: {
+        es: "@dnd-kit para interacciones de arrastre accesibles y fluidas, Zustand para actualizaciones optimistas de estado y TypeScript estricto para tipar tareas y columnas.",
+        en: "@dnd-kit for accessible, fluid drag interactions, Zustand for optimistic state updates, and strict TypeScript typing for tasks and columns."
+      }
+    }
   },
   {
     featured: true,
@@ -350,8 +392,23 @@ export const projects = [
     stack: ["React", "Recharts", "Zustand", "JavaScript"],
     impact: { es: "Lectura clara de métricas clave con gráficos interactivos", en: "Clear visibility into key metrics with interactive charts" },
     title: { es: "Dashboard Financiero", en: "Financial Dashboard" },
-    desc: { es: "Panel interactivo para centralizar y analizar métricas financieras mediante gráficos dinámicos en Recharts. Utiliza Zustand para sincronizar filtros y vistas en tiempo real, facilitando la lectura rápida de indicadores clave para la toma de decisiones.", en: "Interactive dashboard centralizing financial metrics with dynamic Recharts visualizations and Zustand-synced filters for quick decision-making." }
+    desc: { es: "Panel interactivo para centralizar y analizar métricas financieras mediante gráficos dinámicos en Recharts. Utiliza Zustand para sincronizar filtros y vistas en tiempo real, facilitando la lectura rápida de indicadores clave para la toma de decisiones.", en: "Interactive dashboard centralizing financial metrics with dynamic Recharts visualizations and Zustand-synced filters for quick decision-making." },
+    caseStudy: {
+      problem: {
+        es: "Consultar datos financieros dispersos en planillas dificulta detectar tendencias y tomar decisiones rápidas.",
+        en: "Checking financial data scattered across spreadsheets makes spotting trends and making quick decisions difficult."
+      },
+      built: {
+        es: "Un panel interactivo en React que centraliza indicadores clave en gráficos dinámicos y filtros sincronizados en tiempo real.",
+        en: "An interactive React dashboard centralizing key indicators in dynamic charts with real-time synchronized filters."
+      },
+      decisions: {
+        es: "Recharts para gráficos declarativos y responsivos, y Zustand para mantener sincronizados filtros y vistas sin props drilling.",
+        en: "Recharts for declarative responsive charts and Zustand to keep filters and views in sync without prop drilling."
+      }
+    }
   },
+  // Mayor peso comercial / UI-UX
   {
     category: "dev",
     kind: { es: "Landing Comercial · Proyecto propio", en: "Commercial Landing · Personal project" },
@@ -374,14 +431,25 @@ export const projects = [
   },
   {
     category: "dev",
-    kind: { es: "Portal Informativo · Proyecto propio", en: "News Portal · Personal project" },
+    kind: { es: "Diseño UI/UX · Caso real", en: "UI/UX Design · Real case" },
     github: null,
-    image: "/assets/mockup_xeneize.png",
-    link: "https://xeneizehub.netlify.app",
-    stack: ["React", "API REST"],
-    title: { es: "Xeneize Hub", en: "Xeneize Hub" },
-    desc: { es: "Sitio web informativo para comunidad deportiva que centraliza noticias y datos actualizados vía API REST, diseñado para una lectura rápida desde dispositivos móviles.", en: "Informational sports community site centralizing news and updated data via REST API for fast mobile reading." }
+    image: "/assets/mockup_ecommerce_headless.png",
+    link: "https://www.figma.com/design/MHrZvhIfkQR3pgPE1hDF6G/Sellecta---Proyecto-1--E-Commerce-Industrial?m=auto&t=XZ28bEBnaIzfMnJi-6",
+    stack: ["Figma", "UI/UX", "E-Commerce"],
+    title: { es: "Sellecta - E-Commerce Industrial", en: "Sellecta - Industrial E-Commerce" },
+    desc: { es: "Diseño de interfaz y prototipo navegable en Figma para tienda e-commerce del sector industrial, estructurado para facilitar la búsqueda de productos técnicos y el proceso de cotización o compra.", en: "UI design and navigable Figma prototype for an industrial e-commerce store structured for technical product search and quoting." }
   },
+  {
+    category: "dev",
+    kind: { es: "Diseño Web Interactivo · Figma Sites", en: "Interactive Web Design · Figma Sites" },
+    github: null,
+    image: "/assets/mockup_dashboard_financiero.png",
+    link: "https://www.figma.com/site/BvEhvfQvg7pqDXfmKyyhdL/Gestionar-2026--Copy-?t=XZ28bEBnaIzfMnJi-6",
+    stack: ["Figma", "Figma Sites", "UI/UX"],
+    title: { es: "Gestionar 2026", en: "Gestionar 2026" },
+    desc: { es: "Diseño visual y prototipo web interactivo en Figma Sites orientado a presentar la propuesta institucional de forma clara, moderna y lista para pasar a desarrollo.", en: "Visual design and interactive web prototype in Figma Sites presenting the institutional proposal clearly and ready for development." }
+  },
+  // Conceptos de negocio y portales
   {
     category: "dev",
     kind: { es: "E-Commerce · Concepto", en: "E-Commerce · Concept" },
@@ -424,6 +492,16 @@ export const projects = [
   },
   {
     category: "dev",
+    kind: { es: "Portal Informativo · Proyecto propio", en: "News Portal · Personal project" },
+    github: null,
+    image: "/assets/mockup_xeneize.png",
+    link: "https://xeneizehub.netlify.app",
+    stack: ["React", "API REST"],
+    title: { es: "Xeneize Hub", en: "Xeneize Hub" },
+    desc: { es: "Sitio web informativo para comunidad deportiva que centraliza noticias y datos actualizados vía API REST, diseñado para una lectura rápida desde dispositivos móviles.", en: "Informational sports community site centralizing news and updated data via REST API for fast mobile reading." }
+  },
+  {
+    category: "dev",
     kind: { es: "Sitio Interactivo · Concepto", en: "Interactive Site · Concept" },
     github: null,
     image: "/assets/mockup_astroweb.png",
@@ -441,26 +519,6 @@ export const projects = [
     stack: ["HTML5", "CSS3", "JavaScript"],
     title: { es: "Eternia Online", en: "Eternia Online" },
     desc: { es: "Web de temática gaming y comunidad construida con HTML semántico, CSS3 y JavaScript, optimizada para buena estructura visual y lectura fluida.", en: "Gaming and community website built with semantic HTML, CSS3, and JavaScript for clean structure and smooth reading." }
-  },
-  {
-    category: "dev",
-    kind: { es: "Diseño UI/UX · Caso real", en: "UI/UX Design · Real case" },
-    github: null,
-    image: "/assets/mockup_ecommerce_headless.png",
-    link: "https://www.figma.com/design/MHrZvhIfkQR3pgPE1hDF6G/Sellecta---Proyecto-1--E-Commerce-Industrial?m=auto&t=XZ28bEBnaIzfMnJi-6",
-    stack: ["Figma", "UI/UX", "E-Commerce"],
-    title: { es: "Sellecta - E-Commerce Industrial", en: "Sellecta - Industrial E-Commerce" },
-    desc: { es: "Diseño de interfaz y prototipo navegable en Figma para tienda e-commerce del sector industrial, estructurado para facilitar la búsqueda de productos técnicos y el proceso de cotización o compra.", en: "UI design and navigable Figma prototype for an industrial e-commerce store structured for technical product search and quoting." }
-  },
-  {
-    category: "dev",
-    kind: { es: "Diseño Web Interactivo · Figma Sites", en: "Interactive Web Design · Figma Sites" },
-    github: null,
-    image: "/assets/mockup_dashboard_financiero.png",
-    link: "https://www.figma.com/site/BvEhvfQvg7pqDXfmKyyhdL/Gestionar-2026--Copy-?t=XZ28bEBnaIzfMnJi-6",
-    stack: ["Figma", "Figma Sites", "UI/UX"],
-    title: { es: "Gestionar 2026", en: "Gestionar 2026" },
-    desc: { es: "Diseño visual y prototipo web interactivo en Figma Sites orientado a presentar la propuesta institucional de forma clara, moderna y lista para pasar a desarrollo.", en: "Visual design and interactive web prototype in Figma Sites presenting the institutional proposal clearly and ready for development." }
   },
   // Social Media Manager Projects
   {

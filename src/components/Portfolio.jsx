@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink, Github, ChevronDown, ChevronUp, X, BookOpen } from 'lucide-react';
 import { projects } from '../data';
 import GalleryModal from './GalleryModal';
 import LazyImage from './LazyImage';
@@ -10,6 +10,16 @@ export default function Portfolio({ t, lang }) {
   const [filter, setFilter] = useState('all');
   const [showOthers, setShowOthers] = useState(false);
   const [gallery, setGallery] = useState(null);
+  const [activeCase, setActiveCase] = useState(null);
+
+  useEffect(() => {
+    if (!activeCase) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveCase(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeCase]);
 
   const featuredProjects = projects.filter(p => p.featured);
   const otherProjects = projects.filter(p => !p.featured);
@@ -27,6 +37,10 @@ export default function Portfolio({ t, lang }) {
     : otherProjects.filter(p => p.category === filter);
 
   const handleCardClick = (proj) => {
+    if (proj.caseStudy) {
+      setActiveCase(proj);
+      return;
+    }
     if (proj.link === 'gallery') {
       setGallery({
         images: proj.galleryImages || [],
@@ -126,6 +140,19 @@ export default function Portfolio({ t, lang }) {
                       <ExternalLink size={14} /> {lang === 'es' ? 'Ver Demo' : 'Live Demo'}
                     </a>
                   )}
+                  {proj.caseStudy && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      style={{ padding: '7px 14px', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveCase(proj);
+                      }}
+                    >
+                      <BookOpen size={14} /> {t.port_view}
+                    </button>
+                  )}
                   {repoUrl && (
                     <a
                       href={repoUrl}
@@ -220,6 +247,96 @@ export default function Portfolio({ t, lang }) {
           onClose={() => setGallery(null)}
         />
       )}
+
+      <AnimatePresence>
+        {activeCase && (
+          <motion.div
+            className={styles.caseOverlay}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setActiveCase(null)}
+            role="presentation"
+          >
+            <motion.div
+              className={styles.caseModal}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="case-study-title"
+            >
+              <div className={styles.caseHeader}>
+                <div>
+                  {activeCase.kind && (
+                    <span className={styles.caseEyebrow}>{activeCase.kind[lang]}</span>
+                  )}
+                  <h3 id="case-study-title" className={styles.caseTitle}>
+                    {activeCase.title[lang]}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  className={styles.caseClose}
+                  onClick={() => setActiveCase(null)}
+                  aria-label={lang === 'es' ? 'Cerrar modal' : 'Close modal'}
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className={styles.caseBody}>
+                <div className={styles.caseSection}>
+                  <h4>{lang === 'es' ? 'Qué problema resuelve' : 'Problem it solves'}</h4>
+                  <p>{activeCase.caseStudy.problem[lang]}</p>
+                </div>
+                <div className={styles.caseSection}>
+                  <h4>{lang === 'es' ? 'Qué construí' : 'What I built'}</h4>
+                  <p>{activeCase.caseStudy.built[lang]}</p>
+                </div>
+                <div className={styles.caseSection}>
+                  <h4>{lang === 'es' ? 'Decisiones técnicas' : 'Technical decisions'}</h4>
+                  <p>{activeCase.caseStudy.decisions[lang]}</p>
+                </div>
+                {activeCase.stack && activeCase.stack.length > 0 && (
+                  <div className={styles.tags} style={{ marginTop: '8px' }}>
+                    {activeCase.stack.map((tech) => (
+                      <span key={tech} className={styles.tag}>{tech}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.caseFooter}>
+                {(activeCase.github || isGithubUrl(activeCase.link)) && (
+                  <a
+                    href={activeCase.github || activeCase.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                    style={{ padding: '9px 18px', fontSize: '0.88rem', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+                  >
+                    <Github size={16} />
+                    {lang === 'es' ? 'Ver Repositorio' : 'View Repository'}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ padding: '9px 18px', fontSize: '0.88rem' }}
+                  onClick={() => setActiveCase(null)}
+                >
+                  {lang === 'es' ? 'Cerrar' : 'Close'}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

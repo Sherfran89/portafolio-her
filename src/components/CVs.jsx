@@ -9,27 +9,27 @@ const CV_GROUPS = [
     label: { es: 'Desarrollo & IA', en: 'Dev & AI' },
     items: [
       {
-        label: 'Desarrollador Full-Stack',
+        label: { es: 'Desarrollador Full-Stack', en: 'Full-Stack Developer' },
         url: 'https://drive.google.com/file/d/1pf_1OcdQ0KbDRYU1p3Ey-tFFe1Ed3-iJ/view?usp=drivesdk',
       },
       {
-        label: 'Integraciones IA',
+        label: { es: 'Integraciones IA', en: 'AI Integrations' },
         url: 'https://drive.google.com/file/d/1Z-C9wQjLhzgPHWc1zyMiCEB52a4Wx7L-/view?usp=drivesdk',
       },
       {
-        label: 'Especialista en IA Generativa',
+        label: { es: 'Especialista en IA Generativa', en: 'Generative AI Specialist' },
         url: 'https://drive.google.com/file/d/164wI9ntQ46N1F6MKnJ5-G-Ig_GrUYSBt/view?usp=drivesdk',
       },
       {
-        label: 'E-commerce',
+        label: { es: 'E-commerce', en: 'E-commerce' },
         url: 'https://drive.google.com/file/d/1SdXJjsP0RtLi9zsHxsl0L4P_8eKdW3hY/view?usp=drivesdk',
       },
       {
-        label: 'Soporte Técnico',
+        label: { es: 'Soporte Técnico', en: 'Technical Support' },
         url: 'https://drive.google.com/file/d/1ASVT10acHsApQLz0v4ge9yYCOG8mnIwo/view?usp=drivesdk',
       },
       {
-        label: 'Frontend Developer (EN)',
+        label: { es: 'Frontend Developer (EN)', en: 'Frontend Developer (EN)' },
         url: 'https://drive.google.com/file/d/1PyTSpnDExSwofA-yxFXhGJoAvv-94vmx/view?usp=drivesdk',
       },
     ],
@@ -39,27 +39,27 @@ const CV_GROUPS = [
     label: { es: 'Diseño & Marketing', en: 'Design & Marketing' },
     items: [
       {
-        label: 'Diseñador UI/UX Junior',
+        label: { es: 'Diseñador UI/UX Junior', en: 'Junior UI/UX Designer' },
         url: 'https://drive.google.com/file/d/1fhF-fguLpbfxHkmgGAi0tQFwLLpIQCXD/view?usp=drivesdk',
       },
       {
-        label: 'Community Manager (ES)',
+        label: { es: 'Community Manager (ES)', en: 'Community Manager (ES)' },
         url: 'https://drive.google.com/file/d/1TEJ_MLYf_K6NKsxZ7nrkx5YJOxG8ir2-/view?usp=drivesdk',
       },
       {
-        label: 'Community Manager (EN)',
+        label: { es: 'Community Manager (EN)', en: 'Community Manager (EN)' },
         url: 'https://drive.google.com/file/d/1KWmoUWByCPg-4LOcAMbFegU8z6FlpxQw/view?usp=drivesdk',
       },
       {
-        label: 'Social Media Manager',
+        label: { es: 'Social Media Manager', en: 'Social Media Manager' },
         url: 'https://drive.google.com/file/d/1VpFN9tlmPs64UCVbleZQgD9NS7cX6TXr/view?usp=drivesdk',
       },
       {
-        label: 'Trafficker Digital (Meta Ads)',
+        label: { es: 'Trafficker Digital (Meta Ads)', en: 'Digital Trafficker (Meta Ads)' },
         url: 'https://drive.google.com/file/d/1QpfuBGlPEYQOcLK34l2u0nwbEijxvSB6/view?usp=drivesdk',
       },
       {
-        label: 'Copywriter',
+        label: { es: 'Copywriter', en: 'Copywriter' },
         url: 'https://drive.google.com/file/d/1Ye_ULJrQTpBXi7SWhVVWlesPQ173riP3/view?usp=drivesdk',
       },
     ],
@@ -69,15 +69,15 @@ const CV_GROUPS = [
     label: { es: 'Multimedia', en: 'Multimedia' },
     items: [
       {
-        label: 'Editor de Video',
+        label: { es: 'Editor de Video', en: 'Video Editor' },
         url: 'https://drive.google.com/file/d/1ChAJrO13zIaaZskdaUVpNb_kLXCR5ym4/view?usp=drivesdk',
       },
       {
-        label: 'Creador de Contenido',
+        label: { es: 'Creador de Contenido', en: 'Content Creator' },
         url: 'https://drive.google.com/file/d/1nAuqMTDBExe4D8jS4wCtEWKSuo3ji-2o/view?usp=drivesdk',
       },
       {
-        label: 'Locutor y Productor de Audio',
+        label: { es: 'Locutor y Productor de Audio', en: 'Voice-over & Audio Producer' },
         url: 'https://drive.google.com/file/d/10KVxxiJZrRT_n5YF9iHHaf-0MD-1A23J/view?usp=drivesdk',
       },
     ],
@@ -140,11 +140,23 @@ export default function CVs({ lang = 'es' }) {
                 className={styles.cvButton}
               >
                 <Download size={18} className={styles.cvIcon} />
-                <span>{item.label}</span>
+                <span>{item.label[lang]}</span>
               </a>
             ))}
           </motion.div>
         </AnimatePresence>
+
+        <p className={styles.directContact}>
+          {lang === 'es' ? '¿Buscás un perfil puntual? Escribime por ' : 'Looking for a specific profile? Reach out on '}
+          <a href="https://wa.me/5493548632095" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          {lang === 'es' ? ' o ' : ' or '}
+          <a href="https://www.linkedin.com/in/hernan-francini-a75032231/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
